@@ -3,27 +3,36 @@ import type { SendBasicCommand } from './actions.js'
 import type VMixInstance from '../index.js'
 
 export type AudioPresetActionsSchema = {
-  loadAudioPreset: CompanionActionSchema<{
-    name: string
-    busses: ('busRouting' | 'busVolumes' | 'busMute' | 'busSolo' | 'busFilter')[]
-    busFade: string
-    busFilter: string
-    inputs: ('inputRouting' | 'inputVolumes' | 'inputMute' | 'inputSolo' | 'inputAudioAuto' | 'inputChannelMixer' | 'inputFilter')[]
-    inputFade: string
-    inputFilter: string
-    commandDelay: string
-  }>
-  deleteAudioPreset: CompanionActionSchema<{
-    name: string
-  }>
-  saveAudioPreset: CompanionActionSchema<{
-    name: string
-    overwrite: boolean
-    includeBusses: boolean
-    includeInputs: boolean
-    inputReference: 'title' | 'number' | 'key'
-    filter: string
-  }>
+  loadAudioPreset: CompanionActionSchema<
+    {
+      name: string
+      busses: ('busRouting' | 'busVolumes' | 'busMute' | 'busSolo' | 'busFilter')[]
+      busFade: string
+      busFilter: string
+      inputs: ('inputRouting' | 'inputVolumes' | 'inputMute' | 'inputSolo' | 'inputAudioAuto' | 'inputChannelMixer' | 'inputFilter')[]
+      inputFade: string
+      inputFilter: string
+      commandDelay: string
+    },
+    void
+  >
+  deleteAudioPreset: CompanionActionSchema<
+    {
+      name: string
+    },
+    void
+  >
+  saveAudioPreset: CompanionActionSchema<
+    {
+      name: string
+      overwrite: boolean
+      includeBusses: boolean
+      includeInputs: boolean
+      inputReference: 'title' | 'number' | 'key'
+      filter: string
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Audio Preset')

@@ -4,14 +4,20 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type OMTActionsSchema = {
-  omtPreview: CompanionActionSchema<{
-    input: string
-    functionID: 'OMTPreviewOn' | 'OMTPreviewOff'
-  }>
-  omtSelectSource: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
+  omtPreview: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'OMTPreviewOn' | 'OMTPreviewOff'
+    },
+    void
+  >
+  omtSelectSource: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
 }
 
 export const getOMTActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<OMTActionsSchema> => {

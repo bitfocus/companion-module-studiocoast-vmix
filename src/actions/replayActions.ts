@@ -4,324 +4,498 @@ import { type EmptyOptions, options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ReplayActionsSchema = {
-  replayACamera: CompanionActionSchema<{
-    functionID:
-      | 'ReplayACamera1'
-      | 'ReplayACamera2'
-      | 'ReplayACamera3'
-      | 'ReplayACamera4'
-      | 'ReplayACamera5'
-      | 'ReplayACamera6'
-      | 'ReplayACamera7'
-      | 'ReplayACamera8'
-      | 'ReplayACamera9'
-      | 'ReplayACamera10'
-      | 'ReplayACamera11'
-      | 'ReplayACamera12'
-      | 'ReplayACamera13'
-      | 'ReplayACamera14'
-      | 'ReplayACamera15'
-      | 'ReplayACamera16'
-  }>
-  replayBCamera: CompanionActionSchema<{
-    functionID:
-      | 'ReplayBCamera1'
-      | 'ReplayBCamera2'
-      | 'ReplayBCamera3'
-      | 'ReplayBCamera4'
-      | 'ReplayBCamera5'
-      | 'ReplayBCamera6'
-      | 'ReplayBCamera7'
-      | 'ReplayBCamera8'
-      | 'ReplayBCamera9'
-      | 'ReplayBCamera10'
-      | 'ReplayBCamera11'
-      | 'ReplayBCamera12'
-      | 'ReplayBCamera13'
-      | 'ReplayBCamera14'
-      | 'ReplayBCamera15'
-      | 'ReplayBCamera16'
-  }>
-  replayCCamera: CompanionActionSchema<{
-    functionID:
-      | 'ReplayCCamera1'
-      | 'ReplayCCamera2'
-      | 'ReplayCCamera3'
-      | 'ReplayCCamera4'
-      | 'ReplayCCamera5'
-      | 'ReplayCCamera6'
-      | 'ReplayCCamera7'
-      | 'ReplayCCamera8'
-      | 'ReplayCCamera9'
-      | 'ReplayCCamera10'
-      | 'ReplayCCamera11'
-      | 'ReplayCCamera12'
-      | 'ReplayCCamera13'
-      | 'ReplayCCamera14'
-      | 'ReplayCCamera15'
-      | 'ReplayCCamera16'
-  }>
-  replayDCamera: CompanionActionSchema<{
-    functionID:
-      | 'ReplayDCamera1'
-      | 'ReplayDCamera2'
-      | 'ReplayDCamera3'
-      | 'ReplayDCamera4'
-      | 'ReplayDCamera5'
-      | 'ReplayDCamera6'
-      | 'ReplayDCamera7'
-      | 'ReplayDCamera8'
-      | 'ReplayDCamera9'
-      | 'ReplayDCamera10'
-      | 'ReplayDCamera11'
-      | 'ReplayDCamera12'
-      | 'ReplayDCamera13'
-      | 'ReplayDCamera14'
-      | 'ReplayDCamera15'
-      | 'ReplayDCamera16'
-  }>
-  replayCamera: CompanionActionSchema<{
-    functionID: 'ReplayCamera1' | 'ReplayCamera2' | 'ReplayCamera3' | 'ReplayCamera4' | 'ReplayCamera5' | 'ReplayCamera6' | 'ReplayCamera7' | 'ReplayCamera8'
-  }>
-  replayEventCamera: CompanionActionSchema<{
-    functionID:
-      | 'ReplaySelectedEventCameraOn'
-      | 'ReplaySelectedEventCameraOff'
-      | 'ReplaySelectedEventSingleCameraOn'
-      | 'ReplayLastEventCameraOn'
-      | 'ReplayLastEventCameraOff'
-      | 'ReplayLastEventSingleCameraOn'
-    value: number
-  }>
-  replaySetEventCamerasByID: CompanionActionSchema<{
-    id: string
-    cameras: string
-  }>
-  replaySelectChannel: CompanionActionSchema<{
-    functionID: 'replaySelectChannelAB' | 'replaySelectChannelA' | 'replaySelectChannelB'
-  }>
+  replayACamera: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplayACamera1'
+        | 'ReplayACamera2'
+        | 'ReplayACamera3'
+        | 'ReplayACamera4'
+        | 'ReplayACamera5'
+        | 'ReplayACamera6'
+        | 'ReplayACamera7'
+        | 'ReplayACamera8'
+        | 'ReplayACamera9'
+        | 'ReplayACamera10'
+        | 'ReplayACamera11'
+        | 'ReplayACamera12'
+        | 'ReplayACamera13'
+        | 'ReplayACamera14'
+        | 'ReplayACamera15'
+        | 'ReplayACamera16'
+    },
+    void
+  >
+  replayBCamera: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplayBCamera1'
+        | 'ReplayBCamera2'
+        | 'ReplayBCamera3'
+        | 'ReplayBCamera4'
+        | 'ReplayBCamera5'
+        | 'ReplayBCamera6'
+        | 'ReplayBCamera7'
+        | 'ReplayBCamera8'
+        | 'ReplayBCamera9'
+        | 'ReplayBCamera10'
+        | 'ReplayBCamera11'
+        | 'ReplayBCamera12'
+        | 'ReplayBCamera13'
+        | 'ReplayBCamera14'
+        | 'ReplayBCamera15'
+        | 'ReplayBCamera16'
+    },
+    void
+  >
+  replayCCamera: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplayCCamera1'
+        | 'ReplayCCamera2'
+        | 'ReplayCCamera3'
+        | 'ReplayCCamera4'
+        | 'ReplayCCamera5'
+        | 'ReplayCCamera6'
+        | 'ReplayCCamera7'
+        | 'ReplayCCamera8'
+        | 'ReplayCCamera9'
+        | 'ReplayCCamera10'
+        | 'ReplayCCamera11'
+        | 'ReplayCCamera12'
+        | 'ReplayCCamera13'
+        | 'ReplayCCamera14'
+        | 'ReplayCCamera15'
+        | 'ReplayCCamera16'
+    },
+    void
+  >
+  replayDCamera: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplayDCamera1'
+        | 'ReplayDCamera2'
+        | 'ReplayDCamera3'
+        | 'ReplayDCamera4'
+        | 'ReplayDCamera5'
+        | 'ReplayDCamera6'
+        | 'ReplayDCamera7'
+        | 'ReplayDCamera8'
+        | 'ReplayDCamera9'
+        | 'ReplayDCamera10'
+        | 'ReplayDCamera11'
+        | 'ReplayDCamera12'
+        | 'ReplayDCamera13'
+        | 'ReplayDCamera14'
+        | 'ReplayDCamera15'
+        | 'ReplayDCamera16'
+    },
+    void
+  >
+  replayCamera: CompanionActionSchema<
+    {
+      functionID: 'ReplayCamera1' | 'ReplayCamera2' | 'ReplayCamera3' | 'ReplayCamera4' | 'ReplayCamera5' | 'ReplayCamera6' | 'ReplayCamera7' | 'ReplayCamera8'
+    },
+    void
+  >
+  replayEventCamera: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplaySelectedEventCameraOn'
+        | 'ReplaySelectedEventCameraOff'
+        | 'ReplaySelectedEventSingleCameraOn'
+        | 'ReplayLastEventCameraOn'
+        | 'ReplayLastEventCameraOff'
+        | 'ReplayLastEventSingleCameraOn'
+      value: number
+    },
+    void
+  >
+  replaySetEventCamerasByID: CompanionActionSchema<
+    {
+      id: string
+      cameras: string
+    },
+    void
+  >
+  replaySelectChannel: CompanionActionSchema<
+    {
+      functionID: 'replaySelectChannelAB' | 'replaySelectChannelA' | 'replaySelectChannelB'
+    },
+    void
+  >
   replaySwapChannels: EmptyOptions
-  replayMark: CompanionActionSchema<{
-    functionID:
-      | 'ReplayMarkCancel'
-      | 'ReplayMarkIn'
-      | 'ReplayMarkInLive'
-      | 'ReplayMarkInOut'
-      | 'ReplayMarkInOutLive'
-      | 'ReplayMarkInOutLiveFuture'
-      | 'ReplayMarkInOutRecorded'
-      | 'ReplayMarkInRecorded'
-      | 'ReplayMarkInRecordedNow'
-      | 'ReplayMarkOut'
-    value: string
-    value2: string
-  }>
-  replayMoveInOut: CompanionActionSchema<{
-    functionID: 'ReplayMoveSelectedInPoint' | 'ReplayMoveSelectedOutPoint'
-    value: string
-  }>
-  replayUpdateInOut: CompanionActionSchema<{
-    functionID: 'ReplayUpdateSelectedInPoint' | 'ReplayUpdateSelectedOutPoint'
-  }>
-  replaySelectEventsByID: CompanionActionSchema<{
-    value: string
-  }>
-  replaySelectEvents: CompanionActionSchema<{
-    functionID:
-      | 'ReplaySelectEvents1'
-      | 'ReplaySelectEvents2'
-      | 'ReplaySelectEvents3'
-      | 'ReplaySelectEvents4'
-      | 'ReplaySelectEvents5'
-      | 'ReplaySelectEvents6'
-      | 'ReplaySelectEvents7'
-      | 'ReplaySelectEvents8'
-      | 'ReplaySelectEvents9'
-      | 'ReplaySelectEvents10'
-      | 'ReplaySelectEvents11'
-      | 'ReplaySelectEvents12'
-      | 'ReplaySelectEvents13'
-      | 'ReplaySelectEvents14'
-      | 'ReplaySelectEvents15'
-      | 'ReplaySelectEvents16'
-      | 'ReplaySelectEvents17'
-      | 'ReplaySelectEvents18'
-      | 'ReplaySelectEvents19'
-      | 'ReplaySelectEvents20'
+  replayMark: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplayMarkCancel'
+        | 'ReplayMarkIn'
+        | 'ReplayMarkInLive'
+        | 'ReplayMarkInOut'
+        | 'ReplayMarkInOutLive'
+        | 'ReplayMarkInOutLiveFuture'
+        | 'ReplayMarkInOutRecorded'
+        | 'ReplayMarkInRecorded'
+        | 'ReplayMarkInRecordedNow'
+        | 'ReplayMarkOut'
+      value: string
+      value2: string
+    },
+    void
+  >
+  replayMoveInOut: CompanionActionSchema<
+    {
+      functionID: 'ReplayMoveSelectedInPoint' | 'ReplayMoveSelectedOutPoint'
+      value: string
+    },
+    void
+  >
+  replayUpdateInOut: CompanionActionSchema<
+    {
+      functionID: 'ReplayUpdateSelectedInPoint' | 'ReplayUpdateSelectedOutPoint'
+    },
+    void
+  >
+  replaySelectEventsByID: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  replaySelectEvents: CompanionActionSchema<
+    {
+      functionID:
+        | 'ReplaySelectEvents1'
+        | 'ReplaySelectEvents2'
+        | 'ReplaySelectEvents3'
+        | 'ReplaySelectEvents4'
+        | 'ReplaySelectEvents5'
+        | 'ReplaySelectEvents6'
+        | 'ReplaySelectEvents7'
+        | 'ReplaySelectEvents8'
+        | 'ReplaySelectEvents9'
+        | 'ReplaySelectEvents10'
+        | 'ReplaySelectEvents11'
+        | 'ReplaySelectEvents12'
+        | 'ReplaySelectEvents13'
+        | 'ReplaySelectEvents14'
+        | 'ReplaySelectEvents15'
+        | 'ReplaySelectEvents16'
+        | 'ReplaySelectEvents17'
+        | 'ReplaySelectEvents18'
+        | 'ReplaySelectEvents19'
+        | 'ReplaySelectEvents20'
 
-    channel: ReplayChannel
-  }>
-  replayChangeDirection: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayChangeSpeed: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: number
-  }>
-  replaySetAudioSource: CompanionActionSchema<{
-    value: string
-  }>
-  replaySetSpeed: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-    max: string
-  }>
-  replayUpdateSelectedSpeed: CompanionActionSchema<{
-    functionID: 'ReplayUpdateSelectedSpeed' | 'ReplayUpdateSelectedSpeedDefault' | 'ReplayUpdateSelectedSpeedFromValue'
-    channel: ReplayChannel
-    value: number
-  }>
-  replayMoveEvent: CompanionActionSchema<{
-    functionID: 'ReplayMoveLastEvent' | 'ReplayMoveSelectedEvent'
-    value: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19
-  }>
-  replayMoveEventUpDown: CompanionActionSchema<{
-    functionID: 'ReplayMoveSelectedEventUp' | 'ReplayMoveSelectedEventDown'
-  }>
-  replaySelectEvent: CompanionActionSchema<{
-    functionID: 'ReplaySelectFirstEvent' | 'ReplaySelectLastEvent' | 'ReplaySelectNextEvent' | 'ReplaySelectPreviousEvent'
-    channel: ReplayChannel
-  }>
-  replayScrollSelectedEvent: CompanionActionSchema<{
-    value: number
-  }>
-  replayCopyEvent: CompanionActionSchema<{
-    functionID: 'ReplayCopyLastEvent' | 'ReplayCopySelectedEvent'
-    value: number
-  }>
-  replayDeleteEvent: CompanionActionSchema<{
-    functionID: 'ReplayDeleteLastEvent' | 'ReplayDeleteSelectedEvent'
-    value: number
-  }>
-  replayDuplicateEvent: CompanionActionSchema<{
-    functionID: 'ReplayDuplicateLastEvent' | 'ReplayDuplicateSelectedEvent'
-    value: number
-  }>
-  replayExportEvents: CompanionActionSchema<{
-    type: 'All' | 'Last' | 'Selected'
-  }>
-  replayFastForwardBackward: CompanionActionSchema<{
-    functionID: 'ReplayFastForward' | 'ReplayFastBackward'
-    channel: ReplayChannel
-    value: number
-  }>
-  replayJumpFrames: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-  }>
-  replayJumpFramesFast: CompanionActionSchema<{
-    functionID: 'ReplayJumpFramesFastOn' | 'ReplayJumpFramesFastOff'
-  }>
-  replayJumpFramesAccelerated: CompanionActionSchema<{
-    channel: ReplayChannel
-    speed: 'Fast' | 'Medium' | 'Slow'
-    value: number
-  }>
-  replayJumpToNow: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayJumpToInOut: CompanionActionSchema<{
-    functionID: 'ReplayJumpToSelectedInPoint' | 'ReplayJumpToSelectedOutPoint'
-  }>
-  replayRecording: CompanionActionSchema<{
-    functionID: 'ReplayStartRecording' | 'ReplayStopRecording' | 'ReplayStartStopRecording'
-  }>
-  replayLive: CompanionActionSchema<{
-    functionID: 'ReplayLive' | 'ReplayRecorded'
-  }>
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayChangeDirection: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayChangeSpeed: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: number
+    },
+    void
+  >
+  replaySetAudioSource: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  replaySetSpeed: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+      max: string
+    },
+    void
+  >
+  replayUpdateSelectedSpeed: CompanionActionSchema<
+    {
+      functionID: 'ReplayUpdateSelectedSpeed' | 'ReplayUpdateSelectedSpeedDefault' | 'ReplayUpdateSelectedSpeedFromValue'
+      channel: ReplayChannel
+      value: number
+    },
+    void
+  >
+  replayMoveEvent: CompanionActionSchema<
+    {
+      functionID: 'ReplayMoveLastEvent' | 'ReplayMoveSelectedEvent'
+      value: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19
+    },
+    void
+  >
+  replayMoveEventUpDown: CompanionActionSchema<
+    {
+      functionID: 'ReplayMoveSelectedEventUp' | 'ReplayMoveSelectedEventDown'
+    },
+    void
+  >
+  replaySelectEvent: CompanionActionSchema<
+    {
+      functionID: 'ReplaySelectFirstEvent' | 'ReplaySelectLastEvent' | 'ReplaySelectNextEvent' | 'ReplaySelectPreviousEvent'
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayScrollSelectedEvent: CompanionActionSchema<
+    {
+      value: number
+    },
+    void
+  >
+  replayCopyEvent: CompanionActionSchema<
+    {
+      functionID: 'ReplayCopyLastEvent' | 'ReplayCopySelectedEvent'
+      value: number
+    },
+    void
+  >
+  replayDeleteEvent: CompanionActionSchema<
+    {
+      functionID: 'ReplayDeleteLastEvent' | 'ReplayDeleteSelectedEvent'
+      value: number
+    },
+    void
+  >
+  replayDuplicateEvent: CompanionActionSchema<
+    {
+      functionID: 'ReplayDuplicateLastEvent' | 'ReplayDuplicateSelectedEvent'
+      value: number
+    },
+    void
+  >
+  replayExportEvents: CompanionActionSchema<
+    {
+      type: 'All' | 'Last' | 'Selected'
+    },
+    void
+  >
+  replayFastForwardBackward: CompanionActionSchema<
+    {
+      functionID: 'ReplayFastForward' | 'ReplayFastBackward'
+      channel: ReplayChannel
+      value: number
+    },
+    void
+  >
+  replayJumpFrames: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayJumpFramesFast: CompanionActionSchema<
+    {
+      functionID: 'ReplayJumpFramesFastOn' | 'ReplayJumpFramesFastOff'
+    },
+    void
+  >
+  replayJumpFramesAccelerated: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      speed: 'Fast' | 'Medium' | 'Slow'
+      value: number
+    },
+    void
+  >
+  replayJumpToNow: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayJumpToInOut: CompanionActionSchema<
+    {
+      functionID: 'ReplayJumpToSelectedInPoint' | 'ReplayJumpToSelectedOutPoint'
+    },
+    void
+  >
+  replayRecording: CompanionActionSchema<
+    {
+      functionID: 'ReplayStartRecording' | 'ReplayStopRecording' | 'ReplayStartStopRecording'
+    },
+    void
+  >
+  replayLive: CompanionActionSchema<
+    {
+      functionID: 'ReplayLive' | 'ReplayRecorded'
+    },
+    void
+  >
   replayLiveToggle: EmptyOptions
-  replayPlay: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayNextPrevious: CompanionActionSchema<{
-    functionID: 'ReplayPlayNext' | 'ReplayPlayPrevious'
-    channel: ReplayChannel
-  }>
-  replayPause: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayPause: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayForwardBackward: CompanionActionSchema<{
-    functionID: 'Toggle' | 'ReplayPlayForward' | 'ReplayPlayBackward'
-    channel: ReplayChannel
-  }>
-  replaySetDirection: CompanionActionSchema<{
-    functionID: ''
-    channel: ReplayChannel
-  }>
-  replayPlayEvent: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-  }>
-  replayPlayEventToOutput: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-  }>
-  replayPlaySelectedEvent: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlaySelectedEventToOutput: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayEventsByID: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-  }>
-  replayPlayEventsByIDToOutput: CompanionActionSchema<{
-    channel: ReplayChannel
-    value: string
-  }>
-  replayPlayLastEvent: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayLastEventToOutput: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayAllEvents: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
-  replayPlayAllEventsToOutput: CompanionActionSchema<{
-    channel: ReplayChannel
-  }>
+  replayPlay: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayNextPrevious: CompanionActionSchema<
+    {
+      functionID: 'ReplayPlayNext' | 'ReplayPlayPrevious'
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPause: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayPause: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayForwardBackward: CompanionActionSchema<
+    {
+      functionID: 'Toggle' | 'ReplayPlayForward' | 'ReplayPlayBackward'
+      channel: ReplayChannel
+    },
+    void
+  >
+  replaySetDirection: CompanionActionSchema<
+    {
+      functionID: ''
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayEvent: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayPlayEventToOutput: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayPlaySelectedEvent: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlaySelectedEventToOutput: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayEventsByID: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayPlayEventsByIDToOutput: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayPlayLastEvent: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayLastEventToOutput: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayAllEvents: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
+  replayPlayAllEventsToOutput: CompanionActionSchema<
+    {
+      channel: ReplayChannel
+    },
+    void
+  >
   replayStopEvents: EmptyOptions
-  replayToggleLastEventCamera: CompanionActionSchema<{
-    camera: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-  }>
-  replayToggleCamera: CompanionActionSchema<{
-    camera: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-  }>
+  replayToggleLastEventCamera: CompanionActionSchema<
+    {
+      camera: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+    },
+    void
+  >
+  replayToggleCamera: CompanionActionSchema<
+    {
+      camera: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+    },
+    void
+  >
   replayShowHide: EmptyOptions
-  replayQuadMode: CompanionActionSchema<{
-    functionID: 'ReplayToggleQuadMode' | 'ReplayQuadModeOn' | 'ReplayQuadModeOff'
-  }>
-  replayEventText: CompanionActionSchema<{
-    type: 'Set' | 'Append'
-    target: 'Last' | 'Selected'
-    camera: string
-    text: string
-  }>
-  replaySetEventTextCameraByID: CompanionActionSchema<{
-    id: string
-    camera: number
-    text: string
-  }>
-  replayEventTextClear: CompanionActionSchema<{
-    target: 'Last' | 'Selected'
-  }>
-  replaySetTimecode: CompanionActionSchema<{
-    functionID:
-      'ReplaySetTimecode' | 'ReplaySetChannelAToBTimecode' | 'ReplaySetChannelAToBTimecodeAndCamera' | 'ReplaySetChannelBToATimecode' | 'ReplaySetChannelBToATimecodeAndCamera'
-    channel: ReplayChannel
-    value: string
-  }>
-  replayCameraSync: CompanionActionSchema<{
-    functionID: 'ReplayCameraSyncResetAll' | 'ReplayMoveSelectedCameraSync' | 'ReplaySetCameraSync'
-    channel: ReplayChannel
-    valueMove: number
-    valueSet: string
-  }>
+  replayQuadMode: CompanionActionSchema<
+    {
+      functionID: 'ReplayToggleQuadMode' | 'ReplayQuadModeOn' | 'ReplayQuadModeOff'
+    },
+    void
+  >
+  replayEventText: CompanionActionSchema<
+    {
+      type: 'Set' | 'Append'
+      target: 'Last' | 'Selected'
+      camera: string
+      text: string
+    },
+    void
+  >
+  replaySetEventTextCameraByID: CompanionActionSchema<
+    {
+      id: string
+      camera: number
+      text: string
+    },
+    void
+  >
+  replayEventTextClear: CompanionActionSchema<
+    {
+      target: 'Last' | 'Selected'
+    },
+    void
+  >
+  replaySetTimecode: CompanionActionSchema<
+    {
+      functionID:
+        'ReplaySetTimecode' | 'ReplaySetChannelAToBTimecode' | 'ReplaySetChannelAToBTimecodeAndCamera' | 'ReplaySetChannelBToATimecode' | 'ReplaySetChannelBToATimecodeAndCamera'
+      channel: ReplayChannel
+      value: string
+    },
+    void
+  >
+  replayCameraSync: CompanionActionSchema<
+    {
+      functionID: 'ReplayCameraSyncResetAll' | 'ReplayMoveSelectedCameraSync' | 'ReplaySetCameraSync'
+      channel: ReplayChannel
+      valueMove: number
+      valueSet: string
+    },
+    void
+  >
 }
 
 type ReplayChannel = 'Current' | 'A' | 'B'

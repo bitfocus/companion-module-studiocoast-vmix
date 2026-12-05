@@ -4,95 +4,140 @@ import { TITLEANIMATIONPAGE, options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type TitleActionsSchema = {
-  controlCountdown: CompanionActionSchema<{
-    functionID: 'StartCountdown' | 'StopCountdown' | 'PauseCountdown' | 'SuspendCountdown'
-    input: string
-    selectedIndex: string
-  }>
-  setCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  changeCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  adjustCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  setText: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    value: string
-    encode: boolean
-  }>
-  setTextColor: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-  }>
-  setTextVisible: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Toggle' | 'On' | 'Off'
-  }>
-  setColor: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-  }>
-  setImage: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-    encode: boolean
-  }>
-  setImageVisible: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Toggle' | 'On' | 'Off'
-  }>
-  selectTitlePreset: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  titlePreset: CompanionActionSchema<{
-    input: string
-    functionID: 'NextTitlePreset' | 'PreviousTitlePreset'
-  }>
-  titleBeginAnimation: CompanionActionSchema<{
-    input: string
-    value:
-      | 'TransitionIn'
-      | 'TransitionOut'
-      | 'Page1'
-      | 'Page2'
-      | 'Page3'
-      | 'Page4'
-      | 'Page5'
-      | 'Page6'
-      | 'Page7'
-      | 'Page8'
-      | 'Page9'
-      | 'Page10'
-      | 'Continuous'
-      | 'DataChangeIn'
-      | 'DataChangeOut'
-  }>
-  titleRender: CompanionActionSchema<{
-    input: string
-    functionID: 'PauseRender' | 'ResumeRender'
-  }>
-  setTickerSpeed: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: number
-  }>
+  controlCountdown: CompanionActionSchema<
+    {
+      functionID: 'StartCountdown' | 'StopCountdown' | 'PauseCountdown' | 'SuspendCountdown'
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  setCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  changeCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  adjustCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  setText: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      value: string
+      encode: boolean
+    },
+    void
+  >
+  setTextColor: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+    },
+    void
+  >
+  setTextVisible: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Toggle' | 'On' | 'Off'
+    },
+    void
+  >
+  setColor: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+    },
+    void
+  >
+  setImage: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+      encode: boolean
+    },
+    void
+  >
+  setImageVisible: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Toggle' | 'On' | 'Off'
+    },
+    void
+  >
+  selectTitlePreset: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  titlePreset: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'NextTitlePreset' | 'PreviousTitlePreset'
+    },
+    void
+  >
+  titleBeginAnimation: CompanionActionSchema<
+    {
+      input: string
+      value:
+        | 'TransitionIn'
+        | 'TransitionOut'
+        | 'Page1'
+        | 'Page2'
+        | 'Page3'
+        | 'Page4'
+        | 'Page5'
+        | 'Page6'
+        | 'Page7'
+        | 'Page8'
+        | 'Page9'
+        | 'Page10'
+        | 'Continuous'
+        | 'DataChangeIn'
+        | 'DataChangeOut'
+    },
+    void
+  >
+  titleRender: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'PauseRender' | 'ResumeRender'
+    },
+    void
+  >
+  setTickerSpeed: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: number
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Title')

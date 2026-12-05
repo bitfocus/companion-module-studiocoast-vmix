@@ -35,6 +35,7 @@ export const getTallyFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Tally - Preview state',
       description: 'Indicates if an input is in Preview (or is a layer of an input that is if layer tally is selected)',
+      affectedProperties: ['imageBuffer'],
       options: [options.input, options.mixSelect, options.foregroundColor, options.backgroundColorPreview, options.layerTallyIndicator],
       callback: async (feedback) => {
         const mix = feedback.options.mix === 'Selected' ? instance.routingData.mix - 1 : parseMix(feedback.options.mix)
@@ -101,6 +102,7 @@ export const getTallyFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Tally - Program state',
       description: 'Indicates if an input is in Program (or is a layer of an input that is if layer tally is selected)',
+      affectedProperties: ['imageBuffer'],
       options: [options.input, options.mixSelect, options.foregroundColor, options.backgroundColorProgram, options.layerTallyIndicator],
       callback: async (feedback) => {
         const mix = feedback.options.mix === 'Selected' ? instance.routingData.mix - 1 : parseMix(feedback.options.mix)
@@ -167,6 +169,7 @@ export const getTallyFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Tally - Overlay state',
       description: 'Indicates if an input (or any if left blank) is previewed, or live, as an overlay',
+      affectedProperties: ['color', 'bgcolor'],
       options: [
         options.input,
         {

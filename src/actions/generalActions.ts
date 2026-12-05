@@ -4,31 +4,49 @@ import type VMixInstance from '../index.js'
 import type { EmptyOptions } from 'src/utils.js'
 
 export type GeneralActionsSchema = {
-  keyPress: CompanionActionSchema<{
-    value: string
-  }>
-  sendKeys: CompanionActionSchema<{
-    value: string
-  }>
-  tbar: CompanionActionSchema<{
-    value: string
-  }>
-  dynamic: CompanionActionSchema<{
-    type: 'Input' | 'Value'
-    number: '1' | '2' | '3' | '4'
-    value: string
-  }>
+  keyPress: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  sendKeys: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  tbar: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  dynamic: CompanionActionSchema<
+    {
+      type: 'Input' | 'Value'
+      number: '1' | '2' | '3' | '4'
+      value: string
+    },
+    void
+  >
   activatorRefresh: EmptyOptions
   callManagerShowHide: EmptyOptions
-  vMixConnection: CompanionActionSchema<{
-    type: 'Connect' | 'Disconnect' | 'Reconnect'
-  }>
-  setProductionClock: CompanionActionSchema<{
-    setting: 'Message' | 'Type'
-    number: 1 | 2
-    message: string
-    type: 'Clock' | 'Event' | 'Recording' | 'Streaming' | 'TimeRemaining' | 'Message'
-  }>
+  vMixConnection: CompanionActionSchema<
+    {
+      type: 'Connect' | 'Disconnect' | 'Reconnect'
+    },
+    void
+  >
+  setProductionClock: CompanionActionSchema<
+    {
+      setting: 'Message' | 'Type'
+      number: 1 | 2
+      message: string
+      type: 'Clock' | 'Event' | 'Recording' | 'Streaming' | 'TimeRemaining' | 'Message'
+    },
+    void
+  >
 }
 
 export const getGeneralActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<GeneralActionsSchema> => {

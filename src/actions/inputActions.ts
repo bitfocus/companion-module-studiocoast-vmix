@@ -4,159 +4,234 @@ import { type EmptyOptions, type MixOptionEntry, options, TRANSITIONS, valueMinM
 import type VMixInstance from '../index.js'
 
 export type InputActionsSchema = {
-  addInput: CompanionActionSchema<{
-    value: string
-  }>
-  removeInput: CompanionActionSchema<{
-    input: string
-  }>
-  setInputName: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  previewInput: CompanionActionSchema<{
-    input: string
-    mix: MixOptionEntry
-  }>
+  addInput: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  removeInput: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  setInputName: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  previewInput: CompanionActionSchema<
+    {
+      input: string
+      mix: MixOptionEntry
+    },
+    void
+  >
   previewInputNext: EmptyOptions
   previewInputPrevious: EmptyOptions
-  go: CompanionActionSchema<{
-    input: string
-  }>
-  resetInput: CompanionActionSchema<{
-    input: string
-  }>
+  go: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  resetInput: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
   undo: EmptyOptions
-  inputEffect: CompanionActionSchema<{
-    input: string
-    effect: '1' | '2' | '3' | '4'
-    state: '' | 'On' | 'Off'
-  }>
-  inputEffectStrength: CompanionActionSchema<{
-    input: string
-    effect: '1' | '2' | '3' | '4'
-    strength: string
-  }>
-  setAlpha: CompanionActionSchema<{
-    input: string
-    value: number
-  }>
-  setCC: CompanionActionSchema<{
-    input: string
-    setting:
-      | 'ColourCorrectionAuto'
-      | 'ColourCorrectionReset'
-      | 'SetCCGainR'
-      | 'SetCCGainG'
-      | 'SetCCGainB'
-      | 'SetCCGainRGB'
-      | 'SetCCGainY'
-      | 'SetCCGammaR'
-      | 'SetCCGammaG'
-      | 'SetCCGammaB'
-      | 'SetCCGammaRGB'
-      | 'SetCCGammaY'
-      | 'SetCCHue'
-      | 'SetCCLiftR'
-      | 'SetCCLiftG'
-      | 'SetCCLiftB'
-      | 'SetCCLiftRGB'
-      | 'SetCCLiftY'
-      | 'SetCCSaturation'
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    gainValue: string
-    otherValue: string
-  }>
-  inputPosition: CompanionActionSchema<{
-    input: string
-    setting: 'SetZoom' | 'SetCrop' | 'SetCropX1' | 'SetCropX2' | 'SetCropY1' | 'SetCropY2' | 'SetPanX' | 'SetPanY'
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    zoomValue: string
-    cropValue: string
-    cropValue2: string
-    panValue: string
-  }>
-  inputSharpen: CompanionActionSchema<{
-    input: string
-    functionID: 'SharpenOn' | 'SharpenOff'
-  }>
-  inputFrameDelay: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  inputAuto: CompanionActionSchema<{
-    input: string
-    functionID: 'AutoPlayOn' | 'AutoPlayOff' | 'AutoPauseOn' | 'AutoPauseOff' | 'AutoRestartOn' | 'AutoRestartOff'
-  }>
-  createVirtualInput: CompanionActionSchema<{
-    input: string
-  }>
-  deinterlace: CompanionActionSchema<{
-    input: string
-    functionID: 'DeinterlaceOn' | 'DeinterlaceOff'
-  }>
-  inputPreview: CompanionActionSchema<{
-    input: string
-    functionID: 'InputPreviewShowHide' | 'InputPreviewShow' | 'InputPreviewHide'
-  }>
-  mirrorInput: CompanionActionSchema<{
-    input: string
-    functionID: 'MirrorOn' | 'MirrorOff'
-  }>
-  moveInput: CompanionActionSchema<{
-    input: string
-    value: number
-  }>
-  selectCategory: CompanionActionSchema<{
-    value:
-      | 'All'
-      | 'Red'
-      | 'Green'
-      | 'Orange'
-      | 'Purple'
-      | 'Aqua'
-      | 'Blue'
-      | 'Custom1'
-      | 'Custom2'
-      | 'Custom3'
-      | 'Custom4'
-      | 'Custom5'
-      | 'Custom6'
-      | 'Custom7'
-      | 'Custom8'
-      | 'Custom9'
-      | 'Custom10'
-      | 'Custom11'
-      | 'Custom12'
-      | 'Custom13'
-      | 'Custom14'
-      | 'Custom15'
-      | 'Custom16'
-      | 'Search'
-  }>
-  saveVideoDelay: CompanionActionSchema<{
-    input: string
-    duration: number
-  }>
-  setPictureEffect: CompanionActionSchema<{
-    input: string
-    type: 'Effect' | 'Duration'
-    transition: (typeof TRANSITIONS)[number]
-    duration: number
-  }>
-  setPictureTransition: CompanionActionSchema<{
-    input: string
-    value: number
-  }>
-  setRate: CompanionActionSchema<{
-    input: string
-    value: number
-  }>
-  videoDelayRecording: CompanionActionSchema<{
-    input: string
-    functionID: 'VideoDelayStartStopRecording' | 'VideoDelayStartRecording' | 'VideoDelayStopRecording'
-    duration: number
-  }>
+  inputEffect: CompanionActionSchema<
+    {
+      input: string
+      effect: '1' | '2' | '3' | '4'
+      state: '' | 'On' | 'Off'
+    },
+    void
+  >
+  inputEffectStrength: CompanionActionSchema<
+    {
+      input: string
+      effect: '1' | '2' | '3' | '4'
+      strength: string
+    },
+    void
+  >
+  setAlpha: CompanionActionSchema<
+    {
+      input: string
+      value: number
+    },
+    void
+  >
+  setCC: CompanionActionSchema<
+    {
+      input: string
+      setting:
+        | 'ColourCorrectionAuto'
+        | 'ColourCorrectionReset'
+        | 'SetCCGainR'
+        | 'SetCCGainG'
+        | 'SetCCGainB'
+        | 'SetCCGainRGB'
+        | 'SetCCGainY'
+        | 'SetCCGammaR'
+        | 'SetCCGammaG'
+        | 'SetCCGammaB'
+        | 'SetCCGammaRGB'
+        | 'SetCCGammaY'
+        | 'SetCCHue'
+        | 'SetCCLiftR'
+        | 'SetCCLiftG'
+        | 'SetCCLiftB'
+        | 'SetCCLiftRGB'
+        | 'SetCCLiftY'
+        | 'SetCCSaturation'
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      gainValue: string
+      otherValue: string
+    },
+    void
+  >
+  inputPosition: CompanionActionSchema<
+    {
+      input: string
+      setting: 'SetZoom' | 'SetCrop' | 'SetCropX1' | 'SetCropX2' | 'SetCropY1' | 'SetCropY2' | 'SetPanX' | 'SetPanY'
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      zoomValue: string
+      cropValue: string
+      cropValue2: string
+      panValue: string
+    },
+    void
+  >
+  inputSharpen: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'SharpenOn' | 'SharpenOff'
+    },
+    void
+  >
+  inputFrameDelay: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  inputAuto: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'AutoPlayOn' | 'AutoPlayOff' | 'AutoPauseOn' | 'AutoPauseOff' | 'AutoRestartOn' | 'AutoRestartOff'
+    },
+    void
+  >
+  createVirtualInput: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  deinterlace: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'DeinterlaceOn' | 'DeinterlaceOff'
+    },
+    void
+  >
+  inputPreview: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'InputPreviewShowHide' | 'InputPreviewShow' | 'InputPreviewHide'
+    },
+    void
+  >
+  mirrorInput: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'MirrorOn' | 'MirrorOff'
+    },
+    void
+  >
+  moveInput: CompanionActionSchema<
+    {
+      input: string
+      value: number
+    },
+    void
+  >
+  selectCategory: CompanionActionSchema<
+    {
+      value:
+        | 'All'
+        | 'Red'
+        | 'Green'
+        | 'Orange'
+        | 'Purple'
+        | 'Aqua'
+        | 'Blue'
+        | 'Custom1'
+        | 'Custom2'
+        | 'Custom3'
+        | 'Custom4'
+        | 'Custom5'
+        | 'Custom6'
+        | 'Custom7'
+        | 'Custom8'
+        | 'Custom9'
+        | 'Custom10'
+        | 'Custom11'
+        | 'Custom12'
+        | 'Custom13'
+        | 'Custom14'
+        | 'Custom15'
+        | 'Custom16'
+        | 'Search'
+    },
+    void
+  >
+  saveVideoDelay: CompanionActionSchema<
+    {
+      input: string
+      duration: number
+    },
+    void
+  >
+  setPictureEffect: CompanionActionSchema<
+    {
+      input: string
+      type: 'Effect' | 'Duration'
+      transition: (typeof TRANSITIONS)[number]
+      duration: number
+    },
+    void
+  >
+  setPictureTransition: CompanionActionSchema<
+    {
+      input: string
+      value: number
+    },
+    void
+  >
+  setRate: CompanionActionSchema<
+    {
+      input: string
+      value: number
+    },
+    void
+  >
+  videoDelayRecording: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'VideoDelayStartStopRecording' | 'VideoDelayStartRecording' | 'VideoDelayStopRecording'
+      duration: number
+    },
+    void
+  >
 }
 
 type ColourCorrectionType = 'hue' | 'saturation' | 'liftG' | 'liftB' | 'liftY' | 'gammaR' | 'gammaG' | 'gammaB' | 'gammaY' | 'gainR' | 'gainG' | 'gainB' | 'gainY'

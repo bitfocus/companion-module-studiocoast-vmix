@@ -3,12 +3,18 @@ import type { ActionFunctionsList, SendBasicCommand } from './actions.js'
 import type VMixInstance from '../index.js'
 
 export type PlayListActionsSchema = {
-  playListFunctions: CompanionActionSchema<{
-    functionID: 'StartPlayList' | 'StopPlayList' | 'NextPlayListEntry' | 'PreviousPlayListEntry'
-  }>
-  selectPlayList: CompanionActionSchema<{
-    value: string
-  }>
+  playListFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartPlayList' | 'StopPlayList' | 'NextPlayListEntry' | 'PreviousPlayListEntry'
+    },
+    void
+  >
+  selectPlayList: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
 }
 
 export const getPlayListActions = (_instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<PlayListActionsSchema> => {

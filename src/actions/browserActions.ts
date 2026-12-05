@@ -4,15 +4,21 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type BrowserActionsSchema = {
-  browser: CompanionActionSchema<{
-    input: string
-    functionID: 'BrowserReload' | 'BrowserBack' | 'BrowserForward' | 'BrowserKeyboardDisabled' | 'BrowserKeyboardEnabled' | 'BrowserMouseDisabled' | 'BrowserMouseEnabled'
-  }>
-  browserNavigate: CompanionActionSchema<{
-    input: string
-    value: string
-    encode: boolean
-  }>
+  browser: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'BrowserReload' | 'BrowserBack' | 'BrowserForward' | 'BrowserKeyboardDisabled' | 'BrowserKeyboardEnabled' | 'BrowserMouseDisabled' | 'BrowserMouseEnabled'
+    },
+    void
+  >
+  browserNavigate: CompanionActionSchema<
+    {
+      input: string
+      value: string
+      encode: boolean
+    },
+    void
+  >
 }
 
 export const getBrowserActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<BrowserActionsSchema> => {

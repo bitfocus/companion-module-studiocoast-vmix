@@ -4,47 +4,86 @@ import type VMixInstance from '../index.js'
 import { type MixOptionEntry, type EmptyOptions, options, parseMix } from '../utils.js'
 
 export type OutputActionsSchema = {
-  outputSet: CompanionActionSchema<{
-    functionID:
-      'SetOutput2' | 'SetOutput3' | 'SetOutput4' | 'SetOutput5' | 'SetOutput6' | 'SetOutput7' | 'SetOutput8' | 'SetOutputExternal2' | 'SetOutputFullscreen' | 'SetOutputFullscreen2'
-    value: 'Output' | 'Preview' | 'MultiView' | 'MultiView2' | 'Replay' | 'Mix' | 'Input'
-    input: string
-    mix: MixOptionEntry
-  }>
-  multicorderFunctions: CompanionActionSchema<{
-    functionID: 'StartStopMultiCorder' | 'StartMultiCorder' | 'StopMultiCorder'
-  }>
-  recordingFunctions: CompanionActionSchema<{
-    functionID: 'StartStopRecording' | 'StartRecording' | 'StopRecording'
-  }>
-  streamingFunctions: CompanionActionSchema<{
-    functionID: 'StartStopStreaming' | 'StartStreaming' | 'StopStreaming'
-    value: '' | 1 | 2 | 3 | 4 | 5
-  }>
-  externalFunctions: CompanionActionSchema<{
-    functionID: 'StartStopExternal' | 'StartExternal' | 'StopExternal'
-  }>
-  fullscreenFunctions: CompanionActionSchema<{
-    functionID: 'Fullscreen' | 'FullscreenOff' | 'FullscreenOn'
-  }>
-  srtFunctions: CompanionActionSchema<{
-    functionID: 'StartStopSRTOutput' | 'StartSRTOutput' | 'StopSRTOutput'
-  }>
+  outputSet: CompanionActionSchema<
+    {
+      functionID:
+        | 'SetOutput2'
+        | 'SetOutput3'
+        | 'SetOutput4'
+        | 'SetOutput5'
+        | 'SetOutput6'
+        | 'SetOutput7'
+        | 'SetOutput8'
+        | 'SetOutputExternal2'
+        | 'SetOutputFullscreen'
+        | 'SetOutputFullscreen2'
+      value: 'Output' | 'Preview' | 'MultiView' | 'MultiView2' | 'Replay' | 'Mix' | 'Input'
+      input: string
+      mix: MixOptionEntry
+    },
+    void
+  >
+  multicorderFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartStopMultiCorder' | 'StartMultiCorder' | 'StopMultiCorder'
+    },
+    void
+  >
+  recordingFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartStopRecording' | 'StartRecording' | 'StopRecording'
+    },
+    void
+  >
+  streamingFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartStopStreaming' | 'StartStreaming' | 'StopStreaming'
+      value: '' | 1 | 2 | 3 | 4 | 5
+    },
+    void
+  >
+  externalFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartStopExternal' | 'StartExternal' | 'StopExternal'
+    },
+    void
+  >
+  fullscreenFunctions: CompanionActionSchema<
+    {
+      functionID: 'Fullscreen' | 'FullscreenOff' | 'FullscreenOn'
+    },
+    void
+  >
+  srtFunctions: CompanionActionSchema<
+    {
+      functionID: 'StartStopSRTOutput' | 'StartSRTOutput' | 'StopSRTOutput'
+    },
+    void
+  >
   fadeToBlack: EmptyOptions
-  streamingSettings: CompanionActionSchema<{
-    functionID: 'StreamingSetKey' | 'StreamingSetPassword' | 'StreamingSetURL' | 'StreamingSetUsername'
-    url: string
-    key: string
-    username: string
-    password: string
-  }>
-  snapshot: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  writeDurationToRecordingLog: CompanionActionSchema<{
-    value: string
-  }>
+  streamingSettings: CompanionActionSchema<
+    {
+      functionID: 'StreamingSetKey' | 'StreamingSetPassword' | 'StreamingSetURL' | 'StreamingSetUsername'
+      url: string
+      key: string
+      username: string
+      password: string
+    },
+    void
+  >
+  snapshot: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  writeDurationToRecordingLog: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
 }
 
 export const getOutputActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<OutputActionsSchema> => {

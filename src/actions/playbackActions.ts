@@ -4,22 +4,31 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type PlaybackActionsSchema = {
-  videoActions: CompanionActionSchema<{
-    input: string
-    inputType: boolean
-    functionID: 'Play' | 'Pause' | 'PlayPause' | 'Restart' | 'LoopOn' | 'LoopOff' | 'Loop'
-  }>
-  videoPlayhead: CompanionActionSchema<{
-    input: string
-    inputType: boolean
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    value: number
-  }>
-  videoMark: CompanionActionSchema<{
-    input: string
-    inputType: boolean
-    functionID: 'MarkIn' | 'MarkOut' | 'MarkReset' | 'MarkResetIn' | 'MarkResetOut'
-  }>
+  videoActions: CompanionActionSchema<
+    {
+      input: string
+      inputType: boolean
+      functionID: 'Play' | 'Pause' | 'PlayPause' | 'Restart' | 'LoopOn' | 'LoopOff' | 'Loop'
+    },
+    void
+  >
+  videoPlayhead: CompanionActionSchema<
+    {
+      input: string
+      inputType: boolean
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      value: number
+    },
+    void
+  >
+  videoMark: CompanionActionSchema<
+    {
+      input: string
+      inputType: boolean
+      functionID: 'MarkIn' | 'MarkOut' | 'MarkReset' | 'MarkResetIn' | 'MarkResetOut'
+    },
+    void
+  >
 }
 
 export const getPlaybackActions = (instance: VMixInstance, _sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<PlaybackActionsSchema> => {

@@ -4,23 +4,35 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ZoomActionsSchema = {
-  zoomJoinMeeting: CompanionActionSchema<{
-    input: string
-    meetingID: string
-    password: string
-  }>
-  zoomMuteSelf: CompanionActionSchema<{
-    input: string
-    functionID: 'zoomMuteSelf' | 'zoomUnMuteSelf'
-  }>
-  zoomSelectParticipantByName: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  zoomSelectParticipantByCurrentName: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
+  zoomJoinMeeting: CompanionActionSchema<
+    {
+      input: string
+      meetingID: string
+      password: string
+    },
+    void
+  >
+  zoomMuteSelf: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'zoomMuteSelf' | 'zoomUnMuteSelf'
+    },
+    void
+  >
+  zoomSelectParticipantByName: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  zoomSelectParticipantByCurrentName: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Zoom')

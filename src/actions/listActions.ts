@@ -4,70 +4,124 @@ import { type EmptyOptions, options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ListActionsSchema = {
-  nextPicture: CompanionActionSchema<{
-    input: string
-  }>
-  previousPicture: CompanionActionSchema<{
-    input: string
-  }>
-  nextItem: CompanionActionSchema<{
-    input: string
-  }>
-  previousItem: CompanionActionSchema<{
-    input: string
-  }>
-  selectIndex: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  autoPlayFirst: CompanionActionSchema<{
-    input: string
-    functionID: 'AutoPlayFirst' | 'AutoPlayFirstOn' | 'AutoPlayFirstOff'
-  }>
-  autoPlayNext: CompanionActionSchema<{
-    input: string
-    functionID: 'AutoPlayNext' | 'AutoPlayNextOn' | 'AutoPlayNextOff'
-  }>
-  listShuffle: CompanionActionSchema<{
-    input: string
-  }>
-  listAdd: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  listRemove: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  listRemoveAll: CompanionActionSchema<{
-    input: string
-  }>
-  listExport: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  listShowHide: CompanionActionSchema<{
-    input: string
-  }>
-  listPlayOut: CompanionActionSchema<{
-    input: string
-  }>
-  listEnableDisableIndex: CompanionActionSchema<{
-    type: 'Enable' | 'Disable'
-    input: string
-    value: number
-  }>
-  listEnableDisableHighlighted: CompanionActionSchema<{
-    type: 'Enable' | 'Disable' | 'Toggle'
-    input: string
-  }>
-  listItemHighlight: CompanionActionSchema<{
-    value: number
-  }>
-  listItemHighlightNextPrev: CompanionActionSchema<{
-    type: 'Next' | 'Previous'
-    index: number
-  }>
+  nextPicture: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  previousPicture: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  nextItem: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  previousItem: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  selectIndex: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  autoPlayFirst: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'AutoPlayFirst' | 'AutoPlayFirstOn' | 'AutoPlayFirstOff'
+    },
+    void
+  >
+  autoPlayNext: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'AutoPlayNext' | 'AutoPlayNextOn' | 'AutoPlayNextOff'
+    },
+    void
+  >
+  listShuffle: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  listAdd: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  listRemove: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  listRemoveAll: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  listExport: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  listShowHide: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  listPlayOut: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  listEnableDisableIndex: CompanionActionSchema<
+    {
+      type: 'Enable' | 'Disable'
+      input: string
+      value: number
+    },
+    void
+  >
+  listEnableDisableHighlighted: CompanionActionSchema<
+    {
+      type: 'Enable' | 'Disable' | 'Toggle'
+      input: string
+    },
+    void
+  >
+  listItemHighlight: CompanionActionSchema<
+    {
+      value: number
+    },
+    void
+  >
+  listItemHighlightNextPrev: CompanionActionSchema<
+    {
+      type: 'Next' | 'Previous'
+      index: number
+    },
+    void
+  >
   listItemSelectHighlighted: EmptyOptions
 }
 

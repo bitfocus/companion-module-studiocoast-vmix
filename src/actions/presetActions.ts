@@ -3,10 +3,13 @@ import type { ActionFunctionsList, SendBasicCommand } from './actions.js'
 import type VMixInstance from '../index.js'
 
 export type PresetActionsSchema = {
-  presetFunctions: CompanionActionSchema<{
-    functionID: 'SavePreset' | 'OpenPreset' | 'LastPreset'
-    value: string
-  }>
+  presetFunctions: CompanionActionSchema<
+    {
+      functionID: 'SavePreset' | 'OpenPreset' | 'LastPreset'
+      value: string
+    },
+    void
+  >
 }
 export const getPresetActions = (instance: VMixInstance, _sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<PresetActionsSchema> => {
   return {
