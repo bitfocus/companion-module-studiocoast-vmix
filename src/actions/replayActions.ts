@@ -5,16 +5,80 @@ import type VMixInstance from '../index.js'
 
 export type ReplayActionsSchema = {
   replayACamera: CompanionActionSchema<{
-    functionID: 'ReplayACamera1' | 'ReplayACamera2' | 'ReplayACamera3' | 'ReplayACamera4' | 'ReplayACamera5' | 'ReplayACamera6' | 'ReplayACamera7' | 'ReplayACamera8'
+    functionID:
+      | 'ReplayACamera1'
+      | 'ReplayACamera2'
+      | 'ReplayACamera3'
+      | 'ReplayACamera4'
+      | 'ReplayACamera5'
+      | 'ReplayACamera6'
+      | 'ReplayACamera7'
+      | 'ReplayACamera8'
+      | 'ReplayACamera9'
+      | 'ReplayACamera10'
+      | 'ReplayACamera11'
+      | 'ReplayACamera12'
+      | 'ReplayACamera13'
+      | 'ReplayACamera14'
+      | 'ReplayACamera15'
+      | 'ReplayACamera16'
   }>
   replayBCamera: CompanionActionSchema<{
-    functionID: 'ReplayBCamera1' | 'ReplayBCamera2' | 'ReplayBCamera3' | 'ReplayBCamera4' | 'ReplayBCamera5' | 'ReplayBCamera6' | 'ReplayBCamera7' | 'ReplayBCamera8'
+    functionID:
+      | 'ReplayBCamera1'
+      | 'ReplayBCamera2'
+      | 'ReplayBCamera3'
+      | 'ReplayBCamera4'
+      | 'ReplayBCamera5'
+      | 'ReplayBCamera6'
+      | 'ReplayBCamera7'
+      | 'ReplayBCamera8'
+      | 'ReplayBCamera9'
+      | 'ReplayBCamera10'
+      | 'ReplayBCamera11'
+      | 'ReplayBCamera12'
+      | 'ReplayBCamera13'
+      | 'ReplayBCamera14'
+      | 'ReplayBCamera15'
+      | 'ReplayBCamera16'
   }>
   replayCCamera: CompanionActionSchema<{
-    functionID: 'ReplayCCamera1' | 'ReplayCCamera2' | 'ReplayCCamera3' | 'ReplayCCamera4' | 'ReplayCCamera5' | 'ReplayCCamera6' | 'ReplayCCamera7' | 'ReplayCCamera8'
+    functionID:
+      | 'ReplayCCamera1'
+      | 'ReplayCCamera2'
+      | 'ReplayCCamera3'
+      | 'ReplayCCamera4'
+      | 'ReplayCCamera5'
+      | 'ReplayCCamera6'
+      | 'ReplayCCamera7'
+      | 'ReplayCCamera8'
+      | 'ReplayCCamera9'
+      | 'ReplayCCamera10'
+      | 'ReplayCCamera11'
+      | 'ReplayCCamera12'
+      | 'ReplayCCamera13'
+      | 'ReplayCCamera14'
+      | 'ReplayCCamera15'
+      | 'ReplayCCamera16'
   }>
   replayDCamera: CompanionActionSchema<{
-    functionID: 'ReplayDCamera1' | 'ReplayDCamera2' | 'ReplayDCamera3' | 'ReplayDCamera4' | 'ReplayDCamera5' | 'ReplayDCamera6' | 'ReplayDCamera7' | 'ReplayDCamera8'
+    functionID:
+      | 'ReplayDCamera1'
+      | 'ReplayDCamera2'
+      | 'ReplayDCamera3'
+      | 'ReplayDCamera4'
+      | 'ReplayDCamera5'
+      | 'ReplayDCamera6'
+      | 'ReplayDCamera7'
+      | 'ReplayDCamera8'
+      | 'ReplayDCamera9'
+      | 'ReplayDCamera10'
+      | 'ReplayDCamera11'
+      | 'ReplayDCamera12'
+      | 'ReplayDCamera13'
+      | 'ReplayDCamera14'
+      | 'ReplayDCamera15'
+      | 'ReplayDCamera16'
   }>
   replayCamera: CompanionActionSchema<{
     functionID: 'ReplayCamera1' | 'ReplayCamera2' | 'ReplayCamera3' | 'ReplayCamera4' | 'ReplayCamera5' | 'ReplayCamera6' | 'ReplayCamera7' | 'ReplayCamera8'
@@ -28,6 +92,10 @@ export type ReplayActionsSchema = {
       | 'ReplayLastEventCameraOff'
       | 'ReplayLastEventSingleCameraOn'
     value: number
+  }>
+  replaySetEventCamerasByID: CompanionActionSchema<{
+    id: string
+    cameras: string
   }>
   replaySelectChannel: CompanionActionSchema<{
     functionID: 'replaySelectChannelAB' | 'replaySelectChannelA' | 'replaySelectChannelB'
@@ -54,6 +122,9 @@ export type ReplayActionsSchema = {
   }>
   replayUpdateInOut: CompanionActionSchema<{
     functionID: 'ReplayUpdateSelectedInPoint' | 'ReplayUpdateSelectedOutPoint'
+  }>
+  replaySelectEventsByID: CompanionActionSchema<{
+    value: string
   }>
   replaySelectEvents: CompanionActionSchema<{
     functionID:
@@ -126,7 +197,9 @@ export type ReplayActionsSchema = {
     functionID: 'ReplayDuplicateLastEvent' | 'ReplayDuplicateSelectedEvent'
     value: number
   }>
-  replayExportLastEvent: EmptyOptions
+  replayExportEvents: CompanionActionSchema<{
+    type: 'All' | 'Last' | 'Selected'
+  }>
   replayFastForwardBackward: CompanionActionSchema<{
     functionID: 'ReplayFastForward' | 'ReplayFastBackward'
     channel: ReplayChannel
@@ -138,6 +211,11 @@ export type ReplayActionsSchema = {
   }>
   replayJumpFramesFast: CompanionActionSchema<{
     functionID: 'ReplayJumpFramesFastOn' | 'ReplayJumpFramesFastOff'
+  }>
+  replayJumpFramesAccelerated: CompanionActionSchema<{
+    channel: ReplayChannel
+    speed: 'Fast' | 'Medium' | 'Slow'
+    value: number
   }>
   replayJumpToNow: CompanionActionSchema<{
     channel: ReplayChannel
@@ -224,6 +302,11 @@ export type ReplayActionsSchema = {
     camera: string
     text: string
   }>
+  replaySetEventTextCameraByID: CompanionActionSchema<{
+    id: string
+    camera: number
+    text: string
+  }>
   replayEventTextClear: CompanionActionSchema<{
     target: 'Last' | 'Selected'
   }>
@@ -232,6 +315,12 @@ export type ReplayActionsSchema = {
       'ReplaySetTimecode' | 'ReplaySetChannelAToBTimecode' | 'ReplaySetChannelAToBTimecodeAndCamera' | 'ReplaySetChannelBToATimecode' | 'ReplaySetChannelBToATimecodeAndCamera'
     channel: ReplayChannel
     value: string
+  }>
+  replayCameraSync: CompanionActionSchema<{
+    functionID: 'ReplayCameraSyncResetAll' | 'ReplayMoveSelectedCameraSync' | 'ReplaySetCameraSync'
+    channel: ReplayChannel
+    valueMove: number
+    valueSet: string
   }>
 }
 
@@ -251,8 +340,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'functionID',
           default: 'ReplayACamera1',
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: `ReplayACamera${item}`, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 'ReplayACamera1' to 'ReplayACamera8'`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: `ReplayACamera${item}`, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 'ReplayACamera1' to 'ReplayACamera16'`,
         },
       ],
       callback: sendBasicCommand,
@@ -268,8 +357,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'functionID',
           default: 'ReplayBCamera1',
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: `ReplayBCamera${item}`, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 'ReplayBCamera1' to 'ReplayBCamera8'`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: `ReplayBCamera${item}`, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 'ReplayBCamera1' to 'ReplayBCamera16'`,
         },
       ],
       callback: sendBasicCommand,
@@ -285,8 +374,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'functionID',
           default: 'ReplayCCamera1',
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: `ReplayCCamera${item}`, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 'ReplayCCamera1' to 'ReplayCCamera8'`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: `ReplayCCamera${item}`, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 'ReplayCCamera1' to 'ReplayCCamera16'`,
         },
       ],
       callback: sendBasicCommand,
@@ -302,8 +391,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'functionID',
           default: 'ReplayDCamera1',
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: `ReplayDCamera${item}`, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 'ReplayDCamera1' to 'ReplayDCamera8'`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: `ReplayDCamera${item}`, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 'ReplayDCamera1' to 'ReplayDCamera16'`,
         },
       ],
       callback: sendBasicCommand,
@@ -318,8 +407,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'functionID',
           default: 'ReplayCamera1',
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: `ReplayCamera${item}`, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 'ReplayCamera1' to 'ReplayCamera8'`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: `ReplayCamera${item}`, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 'ReplayCamera1' to 'ReplayCamera16'`,
         },
       ],
       callback: sendBasicCommand,
@@ -348,7 +437,7 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         {
           type: 'number',
           label: 'Camera',
-          description: 'Valid Values: 1 to 8',
+          description: 'Valid Values: 1 to 16',
           id: 'value',
           default: 1,
           min: 1,
@@ -358,6 +447,32 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         },
       ],
       callback: sendBasicCommand,
+    },
+
+    replaySetEventCamerasByID: {
+      name: 'Replay - Set Event Cameras by ID',
+      description: 'Turn on only the specified camera angles for the event matching ID',
+      options: [
+        {
+          type: 'textinput',
+          label: 'Event ID',
+          description: 'Event ID, eg 0001',
+          id: 'id',
+          default: '',
+          useVariables: true,
+        },
+        {
+          type: 'textinput',
+          label: 'Cameras',
+          description: 'Comma separated list of cameras, eg 1,3,4',
+          id: 'cameras',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: async (action) => {
+        return instance.tcp.sendCommand(`FUNCTION ReplaySetEventCamerasByID Value=${action.options.id},${action.options.cameras}`)
+      },
     },
 
     replaySelectChannel: {
@@ -491,8 +606,24 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
       callback: sendBasicCommand,
     },
 
+    replaySelectEventsByID: {
+      name: 'Replay - Select Events by ID',
+      description: 'Select one or more Replay events by their ID',
+      options: [
+        {
+          type: 'textinput',
+          label: 'IDs',
+          description: 'List of IDs, space separated',
+          id: 'value',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: sendBasicCommand,
+    },
+
     replaySelectEvents: {
-      name: 'Replay - Replay Select Events',
+      name: 'Replay - Select Events tab',
       description: 'Select a Replay Events tab',
       options: [
         {
@@ -800,11 +931,31 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
       callback: sendBasicCommand,
     },
 
-    replayExportLastEvent: {
-      name: 'Replay - Export last Event',
-      description: 'Export the last Event in the currently selected List',
-      options: [],
-      callback: sendBasicCommand,
+    replayExportEvents: {
+      name: 'Replay - Export Events',
+      description: 'Export All, Last, or Selected, Replay Events',
+      options: [
+        {
+          type: 'dropdown',
+          label: 'All / Last / Selected',
+          id: 'type',
+          default: 'All',
+          choices: [
+            { id: 'All', label: 'All' },
+            { id: 'Last', label: 'Last' },
+            { id: 'Selected', label: 'Selected' },
+          ],
+        },
+      ],
+      callback: async (action) => {
+        if (action.options.type === 'All') {
+          return instance.tcp.sendCommand(`FUNCTION ReplayExportAllEvents`)
+        } else if (action.options.type === 'Last') {
+          return instance.tcp.sendCommand(`FUNCTION ReplayExportLastEvent`)
+        } else {
+          return instance.tcp.sendCommand(`FUNCTION ReplayExportSelectedEvents`)
+        }
+      },
     },
 
     replayFastForwardBackward: {
@@ -869,6 +1020,40 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         },
       ],
       callback: sendBasicCommand,
+    },
+
+    replayJumpFramesAccelerated: {
+      name: 'Replay - Jump Frames Accelerated',
+      description: 'Jump frames accelerated based on how fast the Action is fired',
+      options: [
+        options.replayChannel,
+        {
+          type: 'dropdown',
+          label: 'Speed',
+          id: 'speed',
+          default: 'Fast',
+          choices: [
+            { id: 'Fast', label: 'Fast' },
+            { id: 'Medium', label: 'Medium' },
+            { id: 'Slow', label: 'Slow' },
+          ],
+          expressionDescription: `Valid Values: 'Fast', 'Medium', or 'Slow''`,
+        },
+        {
+          type: 'number',
+          label: 'Frames',
+          id: 'value',
+          default: 1,
+          min: 1,
+          max: Number.MAX_SAFE_INTEGER,
+          step: 1,
+        },
+      ],
+      callback: async (action) => {
+        const cmd = `ReplayJumpFramesAccelerated${action.options.speed}`
+
+        return instance.tcp.sendCommand(`FUNCTION ${cmd} Channel=${action.options.channel}&Value=${action.options.value}`)
+      },
     },
 
     replayJumpToNow: {
@@ -1163,8 +1348,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'camera',
           default: 1,
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: item, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 1 to 8`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: item, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 1 to 16`,
         },
       ],
       callback: async (action) => {
@@ -1182,8 +1367,8 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
           label: 'Camera',
           id: 'camera',
           default: 1,
-          choices: [1, 2, 3, 4, 5, 6, 7, 8].map((item) => ({ id: item, label: `Camera ${item}` })),
-          expressionDescription: `Valid Values: 1 to 8`,
+          choices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((item) => ({ id: item, label: `Camera ${item}` })),
+          expressionDescription: `Valid Values: 1 to 16`,
         },
       ],
       callback: async (action) => {
@@ -1248,7 +1433,7 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         {
           type: 'textinput',
           label: 'Camera',
-          description: '1 to 8, or Leave empty for default',
+          description: '1 to 16, or Leave empty for default',
           id: 'camera',
           default: '',
           useVariables: true,
@@ -1275,6 +1460,42 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         } else {
           return instance.tcp.sendCommand(`FUNCTION ${command} Value=${action.options.text}`)
         }
+      },
+    },
+
+    replaySetEventTextCameraByID: {
+      name: 'Replay - Set Event Text by Event ID and Camera',
+      description: '',
+      options: [
+        {
+          type: 'textinput',
+          label: 'Event ID',
+          description: 'Event ID, eg 0001',
+          id: 'id',
+          default: '',
+          useVariables: true,
+        },
+        {
+          type: 'number',
+          label: 'Camera',
+          description: '1 to 16',
+          id: 'camera',
+          default: 1,
+          min: 1,
+          max: 16,
+          step: 1,
+        },
+        {
+          type: 'textinput',
+          label: 'Text',
+          description: 'Text to be set to the Event/Camera',
+          id: 'text',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: async (action) => {
+        return instance.tcp.sendCommand(`FUNCTION ReplaySetEventTextCameraByID Value=${action.options.id},${action.options.camera},${action.options.text}`)
       },
     },
 
@@ -1339,15 +1560,162 @@ export const getReplayActions = (instance: VMixInstance, sendBasicCommand: SendB
         return instance.tcp.sendCommand(`FUNCTION ${command}`)
       },
     },
+
+    replayCameraSync: {
+      name: 'Replay - Camera Sync',
+      description: 'Reset, Move, or Set, the sync of a replay camera',
+      options: [
+        {
+          type: 'dropdown',
+          label: 'Function',
+          id: 'functionID',
+          default: 'ReplayCameraSyncResetAll',
+          choices: [
+            { id: 'ReplayCameraSyncResetAll', label: 'Reset all' },
+            { id: 'ReplayMoveSelectedCameraSync', label: 'Move selected camera sync' },
+            { id: 'ReplaySetCameraSync', label: 'Set camera sync' },
+          ],
+          disableAutoExpression: true,
+        },
+        { ...options.replayChannel, isVisibleExpression: `$(options:functionID) === 'ReplayMoveSelectedCameraSync'` },
+        {
+          type: 'number',
+          label: 'Value (frames)',
+          description: 'Shift sync of selected camera by number of frames',
+          id: 'valueMove',
+          default: 1,
+          min: Number.MIN_SAFE_INTEGER,
+          max: Number.MAX_SAFE_INTEGER,
+          step: 1,
+          clampValues: true,
+          isVisibleExpression: `$(options:functionID) === 'ReplayMoveSelectedCameraSync'`,
+        },
+        {
+          type: 'textinput',
+          label: 'Value (camera,frames)',
+          description: 'Shift sync of specified camera (1-16) by number of frames',
+          id: 'valueSet',
+          default: 'camera,frames',
+          useVariables: true,
+          isVisibleExpression: `$(options:functionID) === 'ReplaySetCameraSync'`,
+        },
+      ],
+      callback: async (action) => {
+        if (action.options.functionID === 'ReplayCameraSyncResetAll') {
+          return instance.tcp.sendCommand(`FUNCTION ReplayCameraSyncResetAll`)
+        } else if (action.options.functionID === 'ReplayMoveSelectedCameraSync') {
+          return instance.tcp.sendCommand(`FUNCTION ReplayMoveSelectedCameraSync Channel=${action.options.channel}&Value=${action.options.valueMove}`)
+        } else {
+          const [camera, frames] = action.options.valueSet.split(',')
+
+          if (isNaN(parseInt(camera, 10)) || parseInt(camera, 10) < 1 || parseInt(camera, 10) > 16) {
+            log.warn(`Replay - Camera Sync - Invalid camera value ${camera}, value must be 1 to 16`)
+            return
+          }
+
+          if (isNaN(parseInt(frames))) {
+            log.warn(`Replay - Camera Sync - Invalid frames value ${frames}, must be an integer`)
+            return
+          }
+
+          return instance.tcp.sendCommand(`FUNCTION ReplaySetCameraSync Value=${action.options.valueSet}`)
+        }
+      },
+    },
   }
 }
 
 export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
-  replayACamera: ['ReplayACamera1', 'ReplayACamera2', 'ReplayACamera3', 'ReplayACamera4', 'ReplayACamera5', 'ReplayACamera6', 'ReplayACamera7', 'ReplayACamera8'],
-  replayBCamera: ['ReplayBCamera1', 'ReplayBCamera2', 'ReplayBCamera3', 'ReplayBCamera4', 'ReplayBCamera5', 'ReplayBCamera6', 'ReplayBCamera7', 'ReplayBCamera8'],
-  replayCCamera: ['ReplayCCamera1', 'ReplayCCamera2', 'ReplayCCamera3', 'ReplayCCamera4', 'ReplayCCamera5', 'ReplayCCamera6', 'ReplayCCamera7', 'ReplayCCamera8'],
-  replayDCamera: ['ReplayDCamera1', 'ReplayDCamera2', 'ReplayDCamera3', 'ReplayDCamera4', 'ReplayDCamera5', 'ReplayDCamera6', 'ReplayDCamera7', 'ReplayDCamera8'],
-  replayCamera: ['ReplayCamera1', 'ReplayCamera2', 'ReplayCamera3', 'ReplayCamera4', 'ReplayCamera5', 'ReplayCamera6', 'ReplayCamera7', 'ReplayCamera8'],
+  replayACamera: [
+    'ReplayACamera1',
+    'ReplayACamera2',
+    'ReplayACamera3',
+    'ReplayACamera4',
+    'ReplayACamera5',
+    'ReplayACamera6',
+    'ReplayACamera7',
+    'ReplayACamera8',
+    'ReplayACamera9',
+    'ReplayACamera10',
+    'ReplayACamera11',
+    'ReplayACamera12',
+    'ReplayACamera13',
+    'ReplayACamera14',
+    'ReplayACamera15',
+    'ReplayACamera16',
+  ],
+  replayBCamera: [
+    'ReplayBCamera1',
+    'ReplayBCamera2',
+    'ReplayBCamera3',
+    'ReplayBCamera4',
+    'ReplayBCamera5',
+    'ReplayBCamera6',
+    'ReplayBCamera7',
+    'ReplayBCamera8',
+    'ReplayBCamera9',
+    'ReplayBCamera10',
+    'ReplayBCamera11',
+    'ReplayBCamera12',
+    'ReplayBCamera13',
+    'ReplayBCamera14',
+    'ReplayBCamera15',
+    'ReplayBCamera16',
+  ],
+  replayCCamera: [
+    'ReplayCCamera1',
+    'ReplayCCamera2',
+    'ReplayCCamera3',
+    'ReplayCCamera4',
+    'ReplayCCamera5',
+    'ReplayCCamera6',
+    'ReplayCCamera7',
+    'ReplayCCamera8',
+    'ReplayCCamera9',
+    'ReplayCCamera10',
+    'ReplayCCamera11',
+    'ReplayCCamera12',
+    'ReplayCCamera13',
+    'ReplayCCamera14',
+    'ReplayCCamera15',
+    'ReplayCCamera16',
+  ],
+  replayDCamera: [
+    'ReplayDCamera1',
+    'ReplayDCamera2',
+    'ReplayDCamera3',
+    'ReplayDCamera4',
+    'ReplayDCamera5',
+    'ReplayDCamera6',
+    'ReplayDCamera7',
+    'ReplayDCamera8',
+    'ReplayDCamera9',
+    'ReplayDCamera10',
+    'ReplayDCamera11',
+    'ReplayDCamera12',
+    'ReplayDCamera13',
+    'ReplayDCamera14',
+    'ReplayDCamera15',
+    'ReplayDCamera16',
+  ],
+  replayCamera: [
+    'ReplayCamera1',
+    'ReplayCamera2',
+    'ReplayCamera3',
+    'ReplayCamera4',
+    'ReplayCamera5',
+    'ReplayCamera6',
+    'ReplayCamera7',
+    'ReplayCamera8',
+    'ReplayCamera9',
+    'ReplayCamera10',
+    'ReplayCamera11',
+    'ReplayCamera12',
+    'ReplayCamera13',
+    'ReplayCamera14',
+    'ReplayCamera15',
+    'ReplayCamera16',
+  ],
   replayEventCamera: [
     'ReplaySelectedEventCameraOn',
     'ReplaySelectedEventCameraOff',
@@ -1356,6 +1724,7 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
     'ReplayLastEventCameraOff',
     'ReplayLastEventSingleCameraOn',
   ],
+  replaySetEventCamerasByID: ['ReplaySetEventCamerasByID'],
   replaySelectChannel: ['ReplaySelectChannelAB', 'ReplaySelectChannelA', 'ReplaySelectChannelB'],
   replaySwapChannels: ['ReplaySwapChannels'],
   replayMark: [
@@ -1372,6 +1741,7 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
   ],
   replayMoveInOut: ['ReplayMoveSelectedInPoint', 'ReplayMoveSelectedOutPoint'],
   replayUpdateInOut: ['ReplayUpdateSelectedInPoint', 'ReplayUpdateSelectedOutPoint'],
+  replaySelectEventsByID: ['ReplaySelectEventsByID'],
   replaySelectEvents: [
     'ReplaySelectEvents1',
     'ReplaySelectEvents2',
@@ -1406,10 +1776,11 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
   replayCopyEvent: ['ReplayCopyLastEvent', 'ReplayCopySelectedEvent'],
   replayDeleteEvent: ['ReplayDeleteLastEvent', 'ReplayDeleteSelectedEvent'],
   replayDuplicateEvent: ['ReplayDuplicateLastEvent', 'ReplayDuplicateSelectedEvent'],
-  replayExportLastEvent: ['ReplayExportLastEvent'],
+  replayExportEvents: ['ReplayExportAllEvents', 'ReplayExportLastEvent', 'ReplayExportSelectedEvents'],
   replayFastForwardBackward: ['ReplayFastForward', 'ReplayFastBackward'],
   replayJumpFrames: ['ReplayJumpFrames'],
   replayJumpFramesFast: ['ReplayJumpFramesFastOn', 'ReplayJumpFramesFastOff'],
+  replayJumpFramesAccelerated: ['ReplayJumpFramesAcceleratedFast', 'ReplayJumpFramesAcceleratedMedium', 'ReplayJumpFramesAcceleratedSlow'],
   replayJumpToNow: ['ReplayJumpToNow'],
   replayJumpToInOut: ['ReplayJumpToSelectedInPoint', 'ReplayJumpToSelectedOutPoint'],
   replayRecording: ['ReplayStartRecording', 'ReplayStopRecording', 'ReplayStartStopRecording'],
@@ -1441,6 +1812,14 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
     'ReplayToggleLastEventCamera6',
     'ReplayToggleLastEventCamera7',
     'ReplayToggleLastEventCamera8',
+    'ReplayToggleLastEventCamera9',
+    'ReplayToggleLastEventCamera10',
+    'ReplayToggleLastEventCamera11',
+    'ReplayToggleLastEventCamera12',
+    'ReplayToggleLastEventCamera13',
+    'ReplayToggleLastEventCamera14',
+    'ReplayToggleLastEventCamera15',
+    'ReplayToggleLastEventCamera16',
   ],
   replayToggleCamera: [
     'ReplayToggleSelectedEventCamera1',
@@ -1451,6 +1830,14 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
     'ReplayToggleSelectedEventCamera6',
     'ReplayToggleSelectedEventCamera7',
     'ReplayToggleSelectedEventCamera8',
+    'ReplayToggleSelectedEventCamera9',
+    'ReplayToggleSelectedEventCamera10',
+    'ReplayToggleSelectedEventCamera11',
+    'ReplayToggleSelectedEventCamera12',
+    'ReplayToggleSelectedEventCamera13',
+    'ReplayToggleSelectedEventCamera14',
+    'ReplayToggleSelectedEventCamera15',
+    'ReplayToggleSelectedEventCamera16',
   ],
   replayShowHide: ['ReplayShowHide'],
   replayQuadMode: ['ReplayToggleQuadMode', 'ReplayQuadModeOn', 'ReplayQuadModeOff'],
@@ -1464,6 +1851,7 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
     'ReplayAppendSelectedEventText',
     'ReplayAppendSelectedEventTextCamera',
   ],
+  replaySetEventTextCameraByID: ['ReplaySetEventTextCameraByID'],
   replayEventTextClear: [],
   replaySetTimecode: [
     'ReplaySetTimecode',
@@ -1472,4 +1860,5 @@ export const vMixReplayFunctions: ActionFunctionsList<ReplayActionsSchema> = {
     'ReplaySetChannelBToATimecode',
     'ReplaySetChannelBToATimecodeAndCamera',
   ],
+  replayCameraSync: ['ReplayCameraSyncResetAll', 'ReplayMoveSelectedCameraSync', 'ReplaySetCameraSync'],
 }

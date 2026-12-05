@@ -129,7 +129,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
       callback: async (action) => {
         const index = action.options.selectedIndex
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION ${action.options.functionID} Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${encodeURIComponent(index)}`)
@@ -161,7 +160,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION SetCountdown Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${encodeURIComponent(index)}&value=${value}`)
@@ -193,7 +191,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10))
 
         return instance.tcp.sendCommand(
@@ -227,7 +224,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         // Check if value is valid
@@ -271,7 +267,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         let text = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         if (action.options.adjustment === 'Set') {
@@ -390,7 +385,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
 
         if (!value.includes('#')) value = '#' + value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION SetColor Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${index}&Value=${encodeURIComponent(value)}`)
@@ -429,7 +423,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         let image = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         if (action.options.encode) image = encodeURIComponent(image)
@@ -466,7 +459,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
       callback: async (action) => {
         const index = action.options.selectedIndex
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         let visibility = 'SetImageVisible'
@@ -597,7 +589,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
 
         if (input === null) return
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(action.options.selectedIndex, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(
@@ -614,9 +605,9 @@ export const vMixTitleFunctions: ActionFunctionsList<TitleActionsSchema> = {
   changeCountdown: ['ChangeCountdown'],
   adjustCountdown: ['AdjustCountdown'],
   setText: ['SetText'],
-  setTextColor: ['SetTextColour'],
+  setTextColor: ['SetTextColor', 'SetTextColour'],
   setTextVisible: ['SetTextVisible', 'SetTextVisibleOn', 'SetTextVisibleOff'],
-  setColor: ['SetColor'],
+  setColor: ['SetColor', 'SetColour'],
   setImage: ['SetImage'],
   setImageVisible: ['SetImageVisible', 'SetImageVisibleOn', 'SetImageVisibleOff'],
   selectTitlePreset: ['SelectTitlePreset'],

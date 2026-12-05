@@ -4,6 +4,11 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ZoomActionsSchema = {
+  zoomJoinMeeting: CompanionActionSchema<{
+    input: string
+    meetingID: string
+    password: string
+  }>
   zoomMuteSelf: CompanionActionSchema<{
     input: string
     functionID: 'zoomMuteSelf' | 'zoomUnMuteSelf'
@@ -12,10 +17,9 @@ export type ZoomActionsSchema = {
     input: string
     value: string
   }>
-  zoomJoinMeeting: CompanionActionSchema<{
+  zoomSelectParticipantByCurrentName: CompanionActionSchema<{
     input: string
-    meetingID: string
-    password: string
+    value: string
   }>
 }
 
@@ -87,11 +91,28 @@ export const getZoomActions = (instance: VMixInstance, sendBasicCommand: SendBas
       ],
       callback: sendBasicCommand,
     },
+
+    zoomSelectParticipantByCurrentName: {
+      name: 'Zoom - Select Participant by Current Name',
+      description: 'Select participant by the current name if it has changed during the meeting',
+      options: [
+        options.input,
+        {
+          type: 'textinput',
+          label: 'Name',
+          id: 'value',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: sendBasicCommand,
+    },
   }
 }
 
 export const vMixZoomFunctions: ActionFunctionsList<ZoomActionsSchema> = {
   zoomMuteSelf: ['ZoomMuteSelf', 'ZoomUnMuteSelf'],
   zoomSelectParticipantByName: ['ZoomSelectParticipantByName'],
+  zoomSelectParticipantByCurrentName: ['ZoomSelectParticipantByCurrentName'],
   zoomJoinMeeting: ['ZoomJoinMeeting'],
 }

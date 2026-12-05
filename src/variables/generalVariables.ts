@@ -24,9 +24,13 @@ export type GeneralVariablesSchema = {
   recording_filename2: string
   recording_filepath2: string
   preset: string
+  production_clocks: JsonValue
+  [key: `production_clock_${number}_type`]: string
+  [key: `production_clock_${number}_message`]: string
+  [key: `production_clock_${number}_value`]: string
 }
 
-export const generalDefinitions = (_instance: VMixInstance): CompanionVariableDefinitions<GeneralVariablesSchema> => {
+export const generalDefinitions = (instance: VMixInstance): CompanionVariableDefinitions<GeneralVariablesSchema> => {
   const definitions: CompanionVariableDefinitions<GeneralVariablesSchema> = {
     connected_state: { name: 'Connected to vMix' },
     ftb_active: { name: 'Fade To Black Active' },
@@ -49,7 +53,14 @@ export const generalDefinitions = (_instance: VMixInstance): CompanionVariableDe
     recording_filename2: { name: 'Recording File Name 2' },
     recording_filepath2: { name: 'Recording File Path 2' },
     preset: { name: 'Preset' },
+    production_clocks: { name: 'Production CLocks' },
   }
+
+  instance.data.productionClocks.forEach((clock) => {
+    definitions[`production_clock_${clock.index + 1}_type`] = { name: `Production Clock ${clock.index + 1} Type` }
+    definitions[`production_clock_${clock.index + 1}_message`] = { name: `Production Clock ${clock.index + 1} Message` }
+    definitions[`production_clock_${clock.index + 1}_value`] = { name: `Production Clock ${clock.index + 1} Value` }
+  })
 
   return definitions
 }
@@ -86,7 +97,14 @@ export const generalValues = async (instance: VMixInstance): Promise<GeneralVari
     recording_filename2: recordingFilename2,
     recording_filepath2: recordingFilepath2.join('\\') + '\\',
     preset: instance.data.preset,
+    production_clocks: instance.data.productionClocks as unknown as JsonValue,
   }
+
+  instance.data.productionClocks.forEach((clock) => {
+    variables[`production_clock_${clock.index + 1}_type`] = clock.type
+    variables[`production_clock_${clock.index + 1}_message`] = clock.message
+    variables[`production_clock_${clock.index + 1}_value`] = clock.value
+  })
 
   return variables
 }

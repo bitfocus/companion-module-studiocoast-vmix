@@ -53,6 +53,10 @@ export type AudioActionsSchema = {
     fadeTime: string
     input: string
   }>
+  setBusGain: CompanionActionSchema<{
+    value: AudioBusMasterOption
+    gain: number
+  }>
   setBusVolume: CompanionActionSchema<{
     value: AudioBusMasterHeadphonesOption
     adjustment: 'Set' | 'Increase' | 'Decrease'
@@ -429,6 +433,29 @@ export const getAudioActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const fadeTime = action.options.fadeTime
 
         return instance.tcp.sendCommand(`FUNCTION SetVolumeFade Value=${fadeMin},${fadeTime}&input=${encodeURIComponent(input)}`)
+      },
+    },
+
+    setBusGain: {
+      name: 'Audio - Set Bus Gain',
+      description: 'Sets the gain on an Audio Bus',
+      options: [
+        options.audioBusMaster,
+        {
+          type: 'number',
+          label: 'Value',
+          id: 'gain',
+          description: 'Gain dB 0 to 24',
+          default: 0,
+          min: 0,
+          max: 24,
+        },
+      ],
+      callback: async (action) => {
+        const selected = action.options.value === 'Selected' ? instance.routingData.bus : action.options.value
+        const bus = selected === 'Master' ? 'Master' : `Bus${selected}`
+
+        return instance.tcp.sendCommand(`FUNCTION Set${bus}Gain Value=${action.options.gain}`)
       },
     },
 
@@ -823,6 +850,7 @@ export const vMixAudioFunctions: ActionFunctionsList<AudioActionsSchema> = {
   busXSolo: ['BusXSolo', 'BusXSoloOn', 'BusXSoloOff'],
   solo: ['Solo', 'SoloOn', 'SoloOff'],
   setInputVolume: ['SetVolume'],
+  setBusGain: ['SetBusAGain', 'SetBusBGain', 'SetBusCGain', 'SetBusDGain', 'SetBusEGain', 'SetBusFGain', 'SetBusGGain', 'SetMasterGain'],
   setBusVolumeFade: [
     'SetMasterVolumeFade',
     'SetBusAVolumeFade',

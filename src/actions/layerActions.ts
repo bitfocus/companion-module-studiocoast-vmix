@@ -35,6 +35,10 @@ export type LayerActionsSchema = {
     sourceIndex: string
   }>
   clearMultiViewOverlaySelection: EmptyOptions
+  setLayerDynamic: CompanionActionSchema<{
+    input: string
+    value: string
+  }>
   setLayerPosition: CompanionActionSchema<{
     input: string
     layer: string
@@ -63,6 +67,11 @@ export type LayerActionsSchema = {
     input: string
     layer: number
     layerInput: string
+    duration: number
+  }>
+  setCustomTemplateAnimated: CompanionActionSchema<{
+    input: string
+    index: number
     duration: number
   }>
 }
@@ -330,6 +339,22 @@ export const getLayerActions = (instance: VMixInstance, sendBasicCommand: SendBa
         instance.checkFeedbacks('selectedDestinationInput', 'selectedDestinationLayer', 'routableMultiviewLayer')
         instance.variables?.updateVariables()
       },
+    },
+
+    setLayerDynamic: {
+      name: 'Layer - Set Layer Dynamic',
+      description: 'Change Input Layer number in DynamicValue1 (1-10) to Input',
+      options: [
+        options.input,
+        {
+          type: 'textinput',
+          label: 'Input to use on Layer',
+          id: 'value',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: sendBasicCommand,
     },
 
     setLayerPosition: {
@@ -623,6 +648,41 @@ export const getLayerActions = (instance: VMixInstance, sendBasicCommand: SendBa
         return instance.tcp.sendCommand(`FUNCTION SwapLayerAnimated Input=${input.key}&Value=${action.options.from},${action.options.to},${action.options.duration}`)
       },
     },
+
+    setCustomTemplateAnimated: {
+      name: 'Layer - Set Custom Template',
+      description: 'Apply Custom Template to all Input Layers and Animate',
+      options: [
+        options.input,
+        {
+          type: 'number',
+          label: 'Custom Template Index',
+          description: `Staring from 0`,
+          id: 'index',
+          default: 0,
+          min: 0,
+          max: Number.MAX_SAFE_INTEGER,
+          step: 1,
+        },
+        {
+          type: 'number',
+          label: 'Duration',
+          description: `Milliseconds`,
+          id: 'duration',
+          default: 1000,
+          min: 1,
+          max: 60000,
+          step: 1,
+        },
+      ],
+      callback: async (action) => {
+        const input = await instance.data.getInput(action.options.input)
+
+        if (input === null) return
+
+        return instance.tcp.sendCommand(`FUNCTION SetCustomTemplateAnimated Input=${input.key}&Value=${action.options.index},${action.options.duration}`)
+      },
+    },
   }
 }
 
@@ -636,9 +696,11 @@ export const vMixLayerFunctions: ActionFunctionsList<LayerActionsSchema> = {
   setMultiViewOverlayDestinationLayer: [],
   setMultiViewOverlaySourceInput: [],
   clearMultiViewOverlaySelection: [],
+  setLayerDynamic: ['SetLayerDynamic'],
   setLayerPosition: [],
   moveLayer: ['MoveLayer', 'MoveMultiViewOverlay'],
   swapLayerAnimated: ['SwapLayerAnimated'],
+  setCustomTemplateAnimated: ['SetCustomTemplateAnimated'],
 }
 
 const layerPositions = ['Crop', 'CropX1', 'CropX2', 'CropY1', 'CropY2', 'PanX', 'PanY', 'X', 'Y', 'Height', 'Width', 'Rectangle', 'Zoom']

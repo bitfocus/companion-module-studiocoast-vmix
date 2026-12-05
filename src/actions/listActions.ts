@@ -1,6 +1,6 @@
 import type { CompanionActionDefinitions, CompanionActionSchema } from '@companion-module/base'
 import type { ActionFunctionsList, SendBasicCommand } from './actions.js'
-import { options } from '../utils.js'
+import { type EmptyOptions, options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ListActionsSchema = {
@@ -52,9 +52,28 @@ export type ListActionsSchema = {
   listPlayOut: CompanionActionSchema<{
     input: string
   }>
+  listEnableDisableIndex: CompanionActionSchema<{
+    type: 'Enable' | 'Disable'
+    input: string
+    value: number
+  }>
+  listEnableDisableHighlighted: CompanionActionSchema<{
+    type: 'Enable' | 'Disable' | 'Toggle'
+    input: string
+  }>
+  listItemHighlight: CompanionActionSchema<{
+    value: number
+  }>
+  listItemHighlightNextPrev: CompanionActionSchema<{
+    type: 'Next' | 'Previous'
+    index: number
+  }>
+  listItemSelectHighlighted: EmptyOptions
 }
 
-export const getListActions = (_instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<ListActionsSchema> => {
+//  ListItemSelectHighlighted
+
+export const getListActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<ListActionsSchema> => {
   return {
     nextPicture: {
       name: 'Lists - Next Picture/Slide',
@@ -218,6 +237,107 @@ export const getListActions = (_instance: VMixInstance, sendBasicCommand: SendBa
       options: [options.input],
       callback: sendBasicCommand,
     },
+
+    listEnableDisableIndex: {
+      name: 'List - Enable / Disable item by Index',
+      description: 'Enables or Disables the specified List item',
+      options: [
+        options.input,
+        {
+          type: 'dropdown',
+          label: 'Enable / Disable',
+          id: 'type',
+          default: 'Enable',
+          choices: [
+            { id: 'Enable', label: 'Enable' },
+            { id: 'Disable', label: 'Disable' },
+          ],
+          expressionDescription: `Valid Values: 'Enabled', 'Disabled'`,
+        },
+        {
+          type: 'number',
+          label: 'Index',
+          id: 'value',
+          description: 'Index starting from 1',
+          default: 1,
+          min: 1,
+          max: 9999,
+          step: 1,
+        },
+      ],
+      callback: async (action) => {
+        return instance.tcp.sendCommand(`FUNCTION ListItem${action.options.type} Input=${action.options.input}&Value=${action.options.value}`)
+      },
+    },
+
+    listEnableDisableHighlighted: {
+      name: 'List - Enable / Disable highlighted item',
+      description: 'Enables or Disables highlighted List items',
+      options: [
+        options.input,
+        {
+          type: 'dropdown',
+          label: 'Enable / Disable',
+          id: 'type',
+          default: 'Enable',
+          choices: [
+            { id: 'Enable', label: 'Enable' },
+            { id: 'Disable', label: 'Disable' },
+            { id: 'Toggle', label: 'Toggle' },
+          ],
+          expressionDescription: `Valid Values: 'Enabled', 'Disabled', 'Toggle'`,
+        },
+      ],
+      callback: async (action) => {
+        return instance.tcp.sendCommand(`FUNCTION ListItem${action.options.type}Highlighted Input=${action.options.input}`)
+      },
+    },
+
+    listItemHighlight: {
+      name: 'List - Highlight by Index',
+      description: 'Highlights a specific index in all Lists',
+      options: [
+        {
+          type: 'number',
+          label: 'Index',
+          id: 'value',
+          description: 'Index starting from 1',
+          default: 1,
+          min: 1,
+          max: 9999,
+          step: 1,
+        },
+      ],
+      callback: sendBasicCommand,
+    },
+
+    listItemHighlightNextPrev: {
+      name: 'List - Highlight Next / Previous item in list',
+      description: 'Highlights the Next or Previous item in all Lists',
+      options: [
+        {
+          type: 'dropdown',
+          label: 'Next / Previous',
+          id: 'type',
+          default: 'Next',
+          choices: [
+            { id: 'Next', label: 'Next' },
+            { id: 'Previous', label: 'Previous' },
+          ],
+          expressionDescription: `Valid Values: 'Next', 'Previous'`,
+        },
+      ],
+      callback: async (action) => {
+        return instance.tcp.sendCommand(`FUNCTION ListItemHighlight${action.options.type}`)
+      },
+    },
+
+    listItemSelectHighlighted: {
+      name: 'List - Select Highlighted',
+      description: 'Selects the first Highlighted item in a list',
+      options: [],
+      callback: sendBasicCommand,
+    },
   }
 }
 
@@ -236,4 +356,9 @@ export const vMixListFunctions: ActionFunctionsList<ListActionsSchema> = {
   listExport: ['ListExport'],
   listShowHide: ['ListShowHide'],
   listPlayOut: ['ListPlayOut'],
+  listEnableDisableIndex: ['ListItemEnable', 'ListItemDisable'],
+  listEnableDisableHighlighted: ['ListItemEnableHighlighted', 'ListItemDisableHighlighted', 'ListItemToggleHighlighted'],
+  listItemHighlight: ['ListItemHighlight'],
+  listItemHighlightNextPrev: ['ListItemHighlightNext', 'ListItemHighlightPrevious'],
+  listItemSelectHighlighted: ['ListItemSelectHighlighted'],
 }

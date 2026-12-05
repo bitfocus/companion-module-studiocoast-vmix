@@ -908,6 +908,8 @@ export const vMixInputFunctions: ActionFunctionsList<InputActionsSchema> = {
   inputEffectStrength: ['SetEffect1Strength', 'SetEffect2Strength', 'SetEffect3Strength', 'SetEffect4Strength'],
   setAlpha: ['SetAlpha'],
   setCC: [
+    'ColorCorrectionAuto',
+    'ColorCorrectionReset',
     'ColourCorrectionAuto',
     'ColourCorrectionReset',
     'SetCCGainR',

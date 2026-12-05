@@ -1,4 +1,3 @@
-
 # vMix Shortcut List
 
 
@@ -24,8 +23,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 [PTZ](#PTZ)  
 [Preset](#Preset)  
 [DataSources](#DataSources)  
-[Browser](#Browser)  
-
+[Browser](#Browser)
 
 ## General
 | Shortcuts | Actions |
@@ -38,6 +36,10 @@ the Actions designed for specific shortcuts can include validation, and more app
 | SetDynamicValue2 | General - Set Dynamic Inputs and Values |
 | SetDynamicValue3 | General - Set Dynamic Inputs and Values |
 | SetDynamicValue4 | General - Set Dynamic Inputs and Values |
+| SetProductionClock1Message | General - Set Production Clock Message / Type |
+| SetProductionClock1Type | General - Set Production Clock Message / Type |
+| SetProductionClock2Message | General - Set Production Clock Message / Type |
+| SetProductionClock2Type | General - Set Production Clock Message / Type |
 | Undo | Input - Undo |
 
 
@@ -94,24 +96,32 @@ the Actions designed for specific shortcuts can include validation, and more app
 | MasterAudioPluginOnOff | Audio - Bus Plugins |
 | MasterAudioPluginShow | Audio - Bus Plugins |
 | SetBalance | Audio - Set Input Balance |
+| SetBusAGain | Audio - Set Bus Gain |
 | SetBusAVolume | Audio - Set Bus Volume |
 | SetBusAVolumeFade | Audio - Fade Bus Volume |
+| SetBusBGain | Audio - Set Bus Gain |
 | SetBusBVolume | Audio - Set Bus Volume |
 | SetBusBVolumeFade | Audio - Fade Bus Volume |
+| SetBusCGain | Audio - Set Bus Gain |
 | SetBusCVolume | Audio - Set Bus Volume |
 | SetBusCVolumeFade | Audio - Fade Bus Volume |
+| SetBusDGain | Audio - Set Bus Gain |
 | SetBusDVolume | Audio - Set Bus Volume |
 | SetBusDVolumeFade | Audio - Fade Bus Volume |
+| SetBusEGain | Audio - Set Bus Gain |
 | SetBusEVolume | Audio - Set Bus Volume |
 | SetBusEVolumeFade | Audio - Fade Bus Volume |
+| SetBusFGain | Audio - Set Bus Gain |
 | SetBusFVolume | Audio - Set Bus Volume |
 | SetBusFVolumeFade | Audio - Fade Bus Volume |
+| SetBusGGain | Audio - Set Bus Gain |
 | SetBusGVolume | Audio - Set Bus Volume |
 | SetBusGVolumeFade | Audio - Fade Bus Volume |
 | SetGain | Audio - Set Input Gain |
 | SetGainChannel1 | Audio - Set Input Gain |
 | SetGainChannel2 | Audio - Set Input Gain |
 | SetHeadphonesVolume | Audio - Set Bus Volume |
+| SetMasterGain | Audio - Set Bus Gain |
 | SetMasterVolume | Audio - Set Bus Volume |
 | SetMasterVolumeFade | Audio - Fade Bus Volume |
 | SetVolume | Audio - Set Input Volume |
@@ -219,6 +229,10 @@ the Actions designed for specific shortcuts can include validation, and more app
 | SetOutput2 | Output - Set Output Source |
 | SetOutput3 | Output - Set Output Source |
 | SetOutput4 | Output - Set Output Source |
+| SetOutput5 | Output - Set Output Source |
+| SetOutput6 | Output - Set Output Source |
+| SetOutput7 | Output - Set Output Source |
+| SetOutput8 | Output - Set Output Source |
 | SetOutputExternal2 | Output - Set Output Source |
 | SetOutputFullscreen | Output - Set Output Source |
 | SetOutputFullscreen2 | Output - Set Output Source |
@@ -258,12 +272,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ResumeRender | Title - Pause / Resume render |
 | SelectTitlePreset | Title - Select Title Preset |
 | SetColor | Title - Adjust title shape color |
+| SetColour | Title - Adjust title shape color |
 | SetCountdown | Title - Set Countdown Duration |
 | SetImage | Title - Set title Image |
 | SetImageVisible | Title - Set title Image Visibility |
 | SetImageVisibleOff | Title - Set title Image Visibility |
 | SetImageVisibleOn | Title - Set title Image Visibility |
 | SetText | Title - Adjust title text |
+| SetTextColor | Title - Adjust title text Color |
 | SetTextColour | Title - Adjust title text Color |
 | SetTextVisible | Title - Adjust title text visibility |
 | SetTextVisibleOff | Title - Adjust title text visibility |
@@ -292,6 +308,8 @@ the Actions designed for specific shortcuts can include validation, and more app
 | AutoPlayOn | Input - Auto Play/Pause/Restart |
 | AutoRestartOff | Input - Auto Play/Pause/Restart |
 | AutoRestartOn | Input - Auto Play/Pause/Restart |
+| ColorCorrectionAuto | Input - Colour Correction |
+| ColorCorrectionReset | Input - Colour Correction |
 | ColourCorrectionAuto | Input - Colour Correction |
 | ColourCorrectionReset | Input - Colour Correction |
 | CreateVirtualInput | Input - Create Virtual Input |
@@ -317,6 +335,15 @@ the Actions designed for specific shortcuts can include validation, and more app
 | LayerOn | Layer - Toggle/On/Off Multiview Layer on Input |
 | LayerOnOff | Layer - Toggle/On/Off Multiview Layer on Input |
 | ListAdd | List - Add item to List |
+| ListItemDisable | List - Enable / Disable item by Index |
+| ListItemDisableHighlighted | List - Enable / Disable highlighted item |
+| ListItemEnable | List - Enable / Disable item by Index |
+| ListItemEnableHighlighted | List - Enable / Disable highlighted item |
+| ListItemHighlight | List - Highlight by Index |
+| ListItemHighlightNext | List - Highlight Next / Previous item in list |
+| ListItemHighlightPrevious | List - Highlight Next / Previous item in list |
+| ListItemSelectHighlighted | List - Select Highlighted |
+| ListItemToggleHighlighted | List - Enable / Disable highlighted item |
 | ListExport | List - Export List |
 | ListPlayOut | List - Play Out Highlighted item |
 | ListRemove | List - Remove item from List |
@@ -351,7 +378,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 | Restart | Playback - Playback Actions |
 | SaveVideoDelay | Input - Save Video Delay |
 | SelectCategory | Input - Select Category |
-| SelectIndex | Lists - Select Specific Picture/Slide/Index, VirtualSet - Zoom To Selected Preset |
+| SelectIndex | Lists - Select Specific Picture/Slide/Index |
 | SetAlpha | Input - Set Alpha |
 | SetCCGainB | Input - Colour Correction |
 | SetCCGainG | Input - Colour Correction |
@@ -375,6 +402,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 | SetCropX2 | Input - Position |
 | SetCropY1 | Input - Position |
 | SetCropY2 | Input - Position |
+| SetCustomTemplateAnimated | Layer - Set Custom Template |
 | SetDynamicInput1 | General - Set Dynamic Inputs and Values |
 | SetDynamicInput2 | General - Set Dynamic Inputs and Values |
 | SetDynamicInput3 | General - Set Dynamic Inputs and Values |
@@ -517,6 +545,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 | SetLayer10Y | Layer - Position |
 | SetLayer10Zoom | Layer - Position |
 | SetLayerAnimated | Layer - Set Layer (Animated) |
+| SetLayerDynamic | Layer - Set Layer Dynamic |
 | SetLayerDynamicCrop | Layer - Position |
 | SetLayerDynamicCropX1 | Layer - Position |
 | SetLayerDynamicCropX2 | Layer - Position |
@@ -552,6 +581,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 | WaitForCompletion | Scripting - Run custom command |
 | ZoomJoinMeeting | Zoom - Join Meeting |
 | ZoomMuteSelf | Zoom - Mute Self |
+| ZoomSelectParticipantByCurrentName | Zoom - Select Participant by Current Name |
 | ZoomSelectParticipantByName | Zoom - Select Participant by Name |
 | ZoomUnMuteSelf | Zoom - Mute Self |
 
@@ -654,6 +684,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayACamera6 | Replay - A Camera |
 | ReplayACamera7 | Replay - A Camera |
 | ReplayACamera8 | Replay - A Camera |
+| ReplayACamera9 | Replay - A Camera |
+| ReplayACamera10 | Replay - A Camera |
+| ReplayACamera11 | Replay - A Camera |
+| ReplayACamera12 | Replay - A Camera |
+| ReplayACamera13 | Replay - A Camera |
+| ReplayACamera14 | Replay - A Camera |
+| ReplayACamera15 | Replay - A Camera |
+| ReplayACamera16 | Replay - A Camera |
 | ReplayAppendLastEventText | Replay - Set/Append Event Text |
 | ReplayAppendLastEventTextCamera | Replay - Set/Append Event Text |
 | ReplayAppendSelectedEventText | Replay - Set/Append Event Text |
@@ -666,6 +704,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayBCamera6 | Replay - B Camera |
 | ReplayBCamera7 | Replay - B Camera |
 | ReplayBCamera8 | Replay - B Camera |
+| ReplayBCamera9 | Replay - B Camera |
+| ReplayBCamera10 | Replay - B Camera |
+| ReplayBCamera11 | Replay - B Camera |
+| ReplayBCamera12 | Replay - B Camera |
+| ReplayBCamera13 | Replay - B Camera |
+| ReplayBCamera14 | Replay - B Camera |
+| ReplayBCamera15 | Replay - B Camera |
+| ReplayBCamera16 | Replay - B Camera |
 | ReplayCamera1 | Replay - Selected Channel Camera |
 | ReplayCamera2 | Replay - Selected Channel Camera |
 | ReplayCamera3 | Replay - Selected Channel Camera |
@@ -674,6 +720,15 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayCamera6 | Replay - Selected Channel Camera |
 | ReplayCamera7 | Replay - Selected Channel Camera |
 | ReplayCamera8 | Replay - Selected Channel Camera |
+| ReplayCamera9 | Replay - Selected Channel Camera |
+| ReplayCamera10 | Replay - Selected Channel Camera |
+| ReplayCamera11 | Replay - Selected Channel Camera |
+| ReplayCamera12 | Replay - Selected Channel Camera |
+| ReplayCamera13 | Replay - Selected Channel Camera |
+| ReplayCamera14 | Replay - Selected Channel Camera |
+| ReplayCamera15 | Replay - Selected Channel Camera |
+| ReplayCamera16 | Replay - Selected Channel Camera |
+| ReplayCameraSyncResetAll | Replay - Camera Sync |
 | ReplayCCamera1 | Replay - C Camera |
 | ReplayCCamera2 | Replay - C Camera |
 | ReplayCCamera3 | Replay - C Camera |
@@ -682,6 +737,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayCCamera6 | Replay - C Camera |
 | ReplayCCamera7 | Replay - C Camera |
 | ReplayCCamera8 | Replay - C Camera |
+| ReplayCCamera9 | Replay - C Camera |
+| ReplayCCamera10 | Replay - C Camera |
+| ReplayCCamera11 | Replay - C Camera |
+| ReplayCCamera12 | Replay - C Camera |
+| ReplayCCamera13 | Replay - C Camera |
+| ReplayCCamera14 | Replay - C Camera |
+| ReplayCCamera15 | Replay - C Camera |
+| ReplayCCamera16 | Replay - C Camera |
 | ReplayChangeDirection | Replay - Toggle Change Direction |
 | ReplayChangeSpeed | Replay - Change Speed |
 | ReplayCopyLastEvent | Replay - Copy Event |
@@ -694,14 +757,27 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayDCamera6 | Replay - D Camera |
 | ReplayDCamera7 | Replay - D Camera |
 | ReplayDCamera8 | Replay - D Camera |
+| ReplayDCamera9 | Replay - D Camera |
+| ReplayDCamera10 | Replay - D Camera |
+| ReplayDCamera11 | Replay - D Camera |
+| ReplayDCamera12 | Replay - D Camera |
+| ReplayDCamera13 | Replay - D Camera |
+| ReplayDCamera14 | Replay - D Camera |
+| ReplayDCamera15 | Replay - D Camera |
+| ReplayDCamera16 | Replay - D Camera |
 | ReplayDeleteLastEvent | Replay - Delete Event |
 | ReplayDeleteSelectedEvent | Replay - Delete Event |
 | ReplayDuplicateLastEvent | Replay - Duplicate Event |
 | ReplayDuplicateSelectedEvent | Replay - Duplicate Event |
-| ReplayExportLastEvent | Replay - Export last Event |
+| ReplayExportAllEvents | Replay - Export Events |
+| ReplayExportLastEvent | Replay - Export Events |
+| ReplayExportSelectedEvents | Replay - Export Events |
 | ReplayFastBackward | Replay - Fast Forward/Backward |
 | ReplayFastForward | Replay - Fast Forward/Backward |
 | ReplayJumpFrames | Replay - Jump Frames |
+| ReplayJumpFramesAcceleratedFast | Replay - Jump Frames Accelerated |
+| ReplayJumpFramesAcceleratedMedium | Replay - Jump Frames Accelerated |
+| ReplayJumpFramesAcceleratedSlow | Replay - Jump Frames Accelerated |
 | ReplayJumpFramesFastOff | Replay - Jump Frames Fast On/Off |
 | ReplayJumpFramesFastOn | Replay - Jump Frames Fast On/Off |
 | ReplayJumpToNow | Replay - Jump To Now |
@@ -723,6 +799,7 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayMarkInRecordedNow | Replay - Mark Functions |
 | ReplayMarkOut | Replay - Mark Functions |
 | ReplayMoveLastEvent | Replay - Move event |
+| ReplayMoveSelectedCameraSync | Replay - Camera Sync |
 | ReplayMoveSelectedEvent | Replay - Move event |
 | ReplayMoveSelectedEventDown | Replay - Move Selected Event Up/Down |
 | ReplayMoveSelectedEventUp | Replay - Move Selected Event Up/Down |
@@ -756,37 +833,41 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplaySelectedEventCameraOff | Replay - Set camera On/Off on Selected / Last Event |
 | ReplaySelectedEventCameraOn | Replay - Set camera On/Off on Selected / Last Event |
 | ReplaySelectedEventSingleCameraOn | Replay - Set camera On/Off on Selected / Last Event |
-| ReplaySelectEvents1 | Replay - Replay Select Events |
-| ReplaySelectEvents2 | Replay - Replay Select Events |
-| ReplaySelectEvents3 | Replay - Replay Select Events |
-| ReplaySelectEvents4 | Replay - Replay Select Events |
-| ReplaySelectEvents5 | Replay - Replay Select Events |
-| ReplaySelectEvents6 | Replay - Replay Select Events |
-| ReplaySelectEvents7 | Replay - Replay Select Events |
-| ReplaySelectEvents8 | Replay - Replay Select Events |
-| ReplaySelectEvents9 | Replay - Replay Select Events |
-| ReplaySelectEvents10 | Replay - Replay Select Events |
-| ReplaySelectEvents11 | Replay - Replay Select Events |
-| ReplaySelectEvents12 | Replay - Replay Select Events |
-| ReplaySelectEvents13 | Replay - Replay Select Events |
-| ReplaySelectEvents14 | Replay - Replay Select Events |
-| ReplaySelectEvents15 | Replay - Replay Select Events |
-| ReplaySelectEvents16 | Replay - Replay Select Events |
-| ReplaySelectEvents17 | Replay - Replay Select Events |
-| ReplaySelectEvents18 | Replay - Replay Select Events |
-| ReplaySelectEvents19 | Replay - Replay Select Events |
-| ReplaySelectEvents20 | Replay - Replay Select Events |
+| ReplaySelectEvents1 | Replay - Select Events tab |
+| ReplaySelectEvents2 | Replay - Select Events tab |
+| ReplaySelectEvents3 | Replay - Select Events tab |
+| ReplaySelectEvents4 | Replay - Select Events tab |
+| ReplaySelectEvents5 | Replay - Select Events tab |
+| ReplaySelectEvents6 | Replay - Select Events tab |
+| ReplaySelectEvents7 | Replay - Select Events tab |
+| ReplaySelectEvents8 | Replay - Select Events tab |
+| ReplaySelectEvents9 | Replay - Select Events tab |
+| ReplaySelectEvents10 | Replay - Select Events tab |
+| ReplaySelectEvents11 | Replay - Select Events tab |
+| ReplaySelectEvents12 | Replay - Select Events tab |
+| ReplaySelectEvents13 | Replay - Select Events tab |
+| ReplaySelectEvents14 | Replay - Select Events tab |
+| ReplaySelectEvents15 | Replay - Select Events tab |
+| ReplaySelectEvents16 | Replay - Select Events tab |
+| ReplaySelectEvents17 | Replay - Select Events tab |
+| ReplaySelectEvents18 | Replay - Select Events tab |
+| ReplaySelectEvents19 | Replay - Select Events tab |
+| ReplaySelectEvents20 | Replay - Select Events tab |
+| ReplaySelectEventsByID | Replay - Select Events by ID |
 | ReplaySelectFirstEvent | Replay - Select Event |
 | ReplaySelectLastEvent | Replay - Select Event |
 | ReplaySelectNextEvent | Replay - Select Event |
 | ReplaySelectPreviousEvent | Replay - Select Event |
 | ReplaySetAudioSource | Replay - Set Audio Source |
+| ReplaySetCameraSync | Replay - Camera Sync |
 | ReplaySetChannelAToBTimecode | Replay - Set Timecode |
 | ReplaySetChannelAToBTimecodeAndCamera | Replay - Set Timecode |
 | ReplaySetChannelBToATimecode | Replay - Set Timecode |
 | ReplaySetChannelBToATimecodeAndCamera | Replay - Set Timecode |
 | ReplaySetDirectionBackward | Replay - Set Forward / Backward |
 | ReplaySetDirectionForward | Replay - Set Forward / Backward |
+| ReplaySetEventCamerasByID | Replay - Set Event Cameras by ID |
+| ReplaySetEventTextCameraByID | Replay - Set Event Text by Event ID and Camera |
 | ReplaySetLastEventText | Replay - Set/Append Event Text |
 | ReplaySetLastEventTextCamera | Replay - Set/Append Event Text |
 | ReplaySetSelectedEventText | Replay - Set/Append Event Text |
@@ -807,6 +888,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayToggleLastEventCamera6 | Replay - Toggle Last Event Camera |
 | ReplayToggleLastEventCamera7 | Replay - Toggle Last Event Camera |
 | ReplayToggleLastEventCamera8 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera9 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera10 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera11 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera12 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera13 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera14 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera15 | Replay - Toggle Last Event Camera |
+| ReplayToggleLastEventCamera16 | Replay - Toggle Last Event Camera |
 | ReplayToggleQuadMode | Replay - Quad View |
 | ReplayToggleSelectedEventCamera1 | Replay - Toggle Selected Event Camera |
 | ReplayToggleSelectedEventCamera2 | Replay - Toggle Selected Event Camera |
@@ -816,6 +905,14 @@ the Actions designed for specific shortcuts can include validation, and more app
 | ReplayToggleSelectedEventCamera6 | Replay - Toggle Selected Event Camera |
 | ReplayToggleSelectedEventCamera7 | Replay - Toggle Selected Event Camera |
 | ReplayToggleSelectedEventCamera8 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera9 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera10 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera11 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera12 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera13 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera14 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera15 | Replay - Toggle Selected Event Camera |
+| ReplayToggleSelectedEventCamera16 | Replay - Toggle Selected Event Camera |
 | ReplayUpdateSelectedInPoint | Replay - Move Selected Event In/Out to Now |
 | ReplayUpdateSelectedOutPoint | Replay - Move Selected Event In/Out to Now |
 | ReplayUpdateSelectedSpeed | Replay - Update Selected Event Speed |
@@ -902,5 +999,3 @@ the Actions designed for specific shortcuts can include validation, and more app
 | BrowserMouseEnabled | Browser - Functions |
 | BrowserNavigate | Browser - Navigate |
 | BrowserReload | Browser - Functions |
-
-

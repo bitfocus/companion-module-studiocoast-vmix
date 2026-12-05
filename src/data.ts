@@ -13,6 +13,7 @@ export interface AudioBus {
   headphonesVolume?: number
   solo: boolean
   sendToMaster: boolean
+  gain: number
 }
 
 export interface AudioLevel {
@@ -118,6 +119,9 @@ export interface Input {
   cc?: ColourCorrection
   inputPosition?: InputPosition
   frameDelay?: number
+  totalPosition?: number
+  totalRemaining?: number
+  totalDuration?: number
 }
 
 export interface InputAudioChannels {
@@ -160,6 +164,7 @@ export interface List {
   location: string
   filename: string
   selected: boolean
+  enabled: boolean
 }
 
 export interface Mix {
@@ -188,10 +193,47 @@ export interface Overlay {
   input: number | null
 }
 
+export interface ProductionClock {
+  index: number
+  type: 'Clock' | 'Event' | 'Message' | 'Recording' | 'Streaming' | 'TimeRemaining'
+  message: string
+  value: string
+}
+
 export interface Recording {
   duration: number
   filename1: string
   filename2: string
+}
+
+export interface ReplayChannel {
+  name: 'A' | 'B'
+  events: number
+  playing: boolean
+  camera: number
+  clips: string
+  remaining: string
+  id: string
+  in: string
+  out: string
+  timecode: string
+  speed: string
+  tag: string
+}
+
+export interface ReplayEvent {
+  inPoint: number
+  outPoint: number
+  description: string[]
+  selectedAngles: boolean[]
+  id: number
+  speed: number
+}
+
+export interface ReplayEvents {
+  number: number
+  name: string
+  events: ReplayEvent[]
 }
 
 export interface Replay {
@@ -211,6 +253,7 @@ export interface Replay {
   timecode: string
   timecodeA: string
   timecodeB: string
+  channels: ReplayChannel[]
 }
 
 export interface Status {
@@ -262,9 +305,11 @@ interface APIData {
   status: Status
   recording: Recording
   replay: Replay
+  replayEvents: ReplayEvents[]
   channelMixer: ChannelMixer
   dynamicInput: DynamicInput[]
   dynamicValue: DynamicValue[]
+  productionClocks: ProductionClock[]
 }
 
 const log = createModuleLogger('Data')
@@ -295,9 +340,11 @@ export class VMixData {
   status: Status
   recording: Recording
   replay: Replay
+  replayEvents: ReplayEvents[]
   channelMixer: ChannelMixer
   dynamicInput: DynamicInput[]
   dynamicValue: DynamicValue[]
+  productionClocks: ProductionClock[]
 
   constructor(instance: VMixInstance) {
     this.instance = instance
@@ -355,10 +402,13 @@ export class VMixData {
       timecode: '',
       timecodeA: '',
       timecodeB: '',
+      channels: [],
     }
+    this.replayEvents = []
     this.channelMixer = {}
     this.dynamicInput = []
     this.dynamicValue = []
+    this.productionClocks = []
   }
 
   /**
@@ -490,18 +540,19 @@ export class VMixData {
           if (input.$.gainDb !== undefined) inputData.gain = parseFloat(input.$.gainDb)
 
           if (input.list) {
-            if (input.list[0] !== '') {
+            if (input.list[0] !== '' && input.list[0].item !== undefined) {
               inputData.list = input.list[0].item.map((listItem: any, index: number) => {
                 const data: List = {
                   index,
                   location: '',
                   filename: '',
                   selected: false,
+                  enabled: !(listItem?.$?.enabled === false),
                 }
 
                 if (typeof listItem !== 'string') {
                   data.location = listItem._
-                  data.selected = true
+                  data.selected = listItem.$.selected === true
                 } else {
                   data.location = listItem
                 }
@@ -513,6 +564,10 @@ export class VMixData {
             } else {
               inputData.list = []
             }
+
+            if (input.list[0].$.totalPosition !== undefined) inputData.totalPosition = parseInt(input.list[0].$.totalPosition, 10)
+            if (input.list[0].$.totalRemaining !== undefined) inputData.totalRemaining = parseInt(input.list[0].$.totalRemaining, 10)
+            if (input.list[0].$.totalDuration !== undefined) inputData.totalDuration = parseInt(input.list[0].$.totalDuration, 10)
           }
 
           if (input.$.markIn !== undefined) {
@@ -809,6 +864,7 @@ export class VMixData {
           timecode: '',
           timecodeA: '',
           timecodeB: '',
+          channels: [],
         }
 
         const inputs = lodash.get(parsedData, 'inputs[0].input')
@@ -827,6 +883,25 @@ export class VMixData {
         } else {
           replay = replay.replay[0]
 
+          let replayChannels = replay.channel ? replay.channel : []
+
+          replayChannels = replayChannels.map((channel: any) => {
+            return {
+              name: channel.$.name,
+              events: parseInt(channel.events[0], 10),
+              playing: channel.playing[0],
+              camera: parseInt(channel.camera[0], 10),
+              clips: channel.clips[0],
+              remaining: channel.remaining[0],
+              id: channel.id[0],
+              in: channel.in[0],
+              out: channel.out[0],
+              timecode: channel.timecode[0],
+              speed: channel.speed[0],
+              tag: channel.tag[0],
+            }
+          })
+
           const replayData = {
             recording: replay.$.recording,
             live: replay.$.live,
@@ -844,6 +919,7 @@ export class VMixData {
             timecode: replay.timecode ? replay.timecode[0] : '',
             timecodeA: replay.timecodeA ? replay.timecodeA[0] : '',
             timecodeB: replay.timecodeB ? replay.timecodeB[0] : '',
+            channels: replayChannels,
           }
 
           if (replayData.channelMode === 'AB') {
@@ -869,6 +945,23 @@ export class VMixData {
         }
 
         return values
+      }
+
+      const getProductionClocks = (): ProductionClock[] => {
+        const clocks = lodash.get(parsedData, 'productionClocks[0].productionClock')
+
+        if (!clocks) {
+          return []
+        }
+
+        const data = clocks.map((clock: any): ProductionClock => ({
+          index: parseInt(clock.$.index, 10),
+          type: clock.$.type,
+          message: clock.$.message || '',
+          value: clock._,
+        }))
+
+        return data
       }
 
       // Data object that will be used to track changes, and then overwrite existing data
@@ -922,9 +1015,11 @@ export class VMixData {
           filename2: parsedData.recording[0]?.$?.filename2 || '',
         },
         replay: getReplay(),
+        replayEvents: this.replayEvents,
         channelMixer: { ...this.instance.data.channelMixer }, // channelMixer Data is from activators, so previous values must persist through API updates
         dynamicInput: getDynamics('input'),
         dynamicValue: getDynamics('value'),
+        productionClocks: getProductionClocks(),
       }
 
       // Update layer tally
@@ -1137,6 +1232,11 @@ export class VMixData {
     }
 
     let variablesUpdate = false
+
+    if (!lodash.isEqual(newData.productionClocks, this.productionClocks)) {
+      variablesUpdate = true
+    }
+
     if (this.version !== newData.version || this.majorVersion !== newData.majorVersion || this.edition !== newData.edition || this.preset !== newData.preset) {
       variablesUpdate = true
     }
@@ -1158,6 +1258,7 @@ export class VMixData {
     this.channelMixer = newData.channelMixer
     this.dynamicInput = newData.dynamicInput
     this.dynamicValue = newData.dynamicValue
+    this.productionClocks = newData.productionClocks
 
     this.instance.apiProcessing.feedbacks = new Date().getTime()
 
@@ -1210,6 +1311,34 @@ export class VMixData {
           variables: 0,
         }
         return
+      })
+  }
+
+  public async updateReplayEvents(data: string): Promise<void> {
+    return parser
+      .parseStringPromise(data)
+      .then((parsedData: any) => {
+        this.replayEvents = parsedData.events.list.map((eventList: any) => {
+          const parseEvent = (event: any) => {
+            return {
+              inPoint: parseInt(event.inPoint[0], 10),
+              outPoint: parseInt(event.outPoint[0], 10),
+              description: event.description,
+              selectedAngles: event.selectedAngles,
+              id: parseInt(event.id[0], 10),
+              speed: parseFloat(event.speed[0]),
+            }
+          }
+
+          return {
+            number: parseInt(eventList.$.number, 10),
+            name: eventList.$.name,
+            events: eventList.event?.map(parseEvent) || [],
+          }
+        })
+      })
+      .catch((err) => {
+        log.warn(`Error parsing Replay Events: ${err}`)
       })
   }
 }
