@@ -114,7 +114,7 @@ export const getConfigFields = (): SomeCompanionConfigField[] => {
       label: 'Replay Events Polling interval (ms)',
       description: 'Polling of the ReplayEventsAPI to list events, enabled cameras, and tags. Default: 1000, min: 100, 0 for disabled',
       width: 12,
-      default: 250,
+      default: 1000,
       min: 0,
       max: 60000,
     },

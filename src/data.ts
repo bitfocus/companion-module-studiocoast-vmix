@@ -1104,6 +1104,7 @@ export class VMixData {
    */
   private async setData(newData: APIData): Promise<void> {
     const changes: Set<FeedbackId> = new Set()
+    let variablesUpdate = false
 
     // Check inputs for additions/deletions or change in index order
     const inputCheck = newData.inputs.map((input) => input.key).join('') !== this.inputs.map((input) => input.key).join('')
@@ -1224,14 +1225,13 @@ export class VMixData {
       changes.add('replayEvents')
       changes.add('replayCamera')
       changes.add('replaySelectedChannel')
+      variablesUpdate = true
     }
 
     // Dynamic Input / Value
     if (!lodash.isEqual(newData.dynamicInput, this.dynamicInput) || !lodash.isEqual(newData.dynamicValue, this.dynamicValue)) {
       changes.add('dynamic')
     }
-
-    let variablesUpdate = false
 
     if (!lodash.isEqual(newData.productionClocks, this.productionClocks)) {
       variablesUpdate = true
@@ -1336,6 +1336,8 @@ export class VMixData {
             events: eventList.event?.map(parseEvent) || [],
           }
         })
+
+        if (this.instance.variables) this.instance.variables.updateVariables()
       })
       .catch((err) => {
         log.warn(`Error parsing Replay Events: ${err}`)
