@@ -332,6 +332,7 @@ Note: Input Names in variable IDs support `a to z`, `0 to 9`, `-`, `_`, and `.`.
 | replay_events                        |
 | replay_eventsa                       |
 | replay_eventsb                       |
+| replay_events_json                   |
 | replay_cameraa                       |
 | replay_camerab                       |
 | replay_quad_view                     |
@@ -355,7 +356,6 @@ Note: Input Names in variable IDs support `a to z`, `0 to 9`, `-`, `_`, and `.`.
 | replay_channel\_`Channel`\_timecode  |
 | replay_channel\_`Channel`\_speed     |
 | replay_channel\_`Channel`\_tag       |
-
 
 # Transition Variables
 
