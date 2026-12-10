@@ -20,8 +20,28 @@ If you'd like to support my work, you can sponsor me on [GitHub](https://github.
 <a href="https://cloudflexbroadcast.com/" target="_blank"><img src="https://avatars.githubusercontent.com/u/198860892" width="48" alt="CLOUDflex Broadcast"></a><br>
 <a href="https://cloudflexbroadcast.com/" target="_blank">CLOUDflex Broadcast</a><br>
 
-
 # Recent Patches
+
+**v5.1.0**
+- Update for vMix 30
+- Actions
+  - Added Audio Action: `Audio - Set Bus Gain`
+  - Added General Action: `General - Set Production Clock Message / Type`
+  - Added Layer Action: `Layer - Set Layer Dynamic`, `Layer - Set Custom Template`
+  - Added List Actions: `List - Enable / Disable item by Index`, `List - Enable / Disable highlighted item`, `List - Highlight by Index`, `List - Highlight Next / Previous item in list`, `List - Select Highlighted'`
+  - Added Replay Actions: `Replay - Set Event Cameras by ID`, `Replay - Select Events by ID`, `Replay - Jump Frames Accelerated`, `Replay - Set Event Text by Event ID and Camera`, `Replay - Camera Sync`
+  - Added Zoom Action: `Zoom - Select Participant by Current Name`
+- Variables
+  - Added Audio variable: `bus_X_gain`,
+  - Added Production Clock 1 and 2 variables: `production_clock_X_type`, `production_clock_X_message`, `production_clock_X_value`
+  - Added List input Total duration/position/remaining variables: `input_X_total_duration`, `input_X_total_duration_mm.ss`, `input_X_total_duration_mm.ss.ms`, `input_X_total_position`, `input_X_total_position_mm.ss`, `input_X_total_position_mm.ss.ms`, `input_X_total_remaining`, `input_X_total_remaining_mm.ss`, `input_X_total_remaining_mm.ss.ms`
+  - Added Replay variables: `replay_channel_a`, `replay_channel_b`, `replay_channel_CHANNEL_events`, `replay_channel_CHANNEL_playing`, `replay_channel_CHANNEL_camera`, `replay_channel_CHANNEL_clips`, `replay_channel_CHANNEL_remaining`, `replay_channel_CHANNEL_id`, `replay_channel_CHANNEL_in`, `replay_channel_CHANNEL_out`, `replay_channel_CHANNEL_timecode`, `replay_channel_CHANNEL_speed`, `replay_channel_CHANNEL_tag`, `replay_events_json`
+- Updated Replay Actions/Feedbacks to support 16 cameras
+- Updated `Replay - Export Last Event` to `Replay - Export Events` with support for exporting All events, Last event, or Selected events
+- Updated `Output - Set Output Source` Action to support 8 Outputs
+- Added a `/replay` HTTP endpoint to provide current replay data as JSON, allowing use as a data source in vMix for titles displaying vital replay data
+- Added a `/replayEvents` HTTP endpoint to provide a full list of replay events, their tags, and enabled cameras, as well as an optional `flat` param to control if it should follow vMix's replay events data structure or a flat list for convenience in things such as adding as a Data Source
+
 **v5.0.6**
 - Fixed internal upgrade scripts resetting some `Layer - Set MultiView Overlay`, `Audio - Plugin`, and `Replay - Play Event` option values to defaults when upgrading from very old configs
 - Fixed keep-alive PING no longer being sent after changing the vMix host/port, and repeated API Polling Interval changes not being applied
@@ -76,6 +96,5 @@ If you'd like to support my work, you can sponsor me on [GitHub](https://github.
 - Variables:
   - Added `input_X_position`, `mix_X_preview_position`, and `mix_X_program_position`, variables giving the current position in ms of an input
   - Added `dynamic_input_X_json`, `streams`, `recording`, `input_X_json`, `mix_X_preview_json`, `mix_X_program_json`, `output_X_json`, `overlay_X_json`, and `replay_json`, variables to give JSON data for use in Expressions
-
 
 Older patch notes available in [docs/patch_notes.md](./docs/patch_notes.md)

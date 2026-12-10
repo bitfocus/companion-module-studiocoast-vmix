@@ -194,6 +194,7 @@ export const getAudioFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Audio - Bus live dB value',
       description: 'Indicate what the live dB value on a bus is',
+      affectedProperties: ['color', 'bgcolor'],
       options: [
         options.audioBusMaster,
         {
@@ -288,6 +289,7 @@ export const getAudioFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Audio - Input live dB value',
       description: 'Indicate what the live dB value on an input is',
+      affectedProperties: ['color', 'bgcolor'],
       options: [
         options.input,
         {
@@ -463,6 +465,7 @@ export const getAudioFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Audio - Bus Volume Meters',
       description: 'Volume meters for a Bus',
+      affectedProperties: ['imageBuffer'],
       options: [options.audioBusMaster],
       callback: async (feedback) => {
         if (!feedback.image) return {}
@@ -495,6 +498,7 @@ export const getAudioFeedbacks = (instance: VMixInstance): CompanionFeedbackDefi
       type: 'advanced',
       name: 'Audio - Input Volume Meters',
       description: 'Volume meters for an input',
+      affectedProperties: ['imageBuffer'],
       options: [options.input],
       callback: async (feedback) => {
         if (!feedback.image) return {}

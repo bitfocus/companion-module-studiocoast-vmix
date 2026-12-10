@@ -12,7 +12,7 @@ import { type ReplayVariablesSchema, replayDefinitions, replayValues } from './r
 import { type TransitionVariablesSchema, transitionDefinitions, transitionValues } from './transitionVariables.js'
 
 export interface InstanceVariableValue {
-  [key: string]: string | number | JsonValue | undefined
+  [key: string]: string | number | JsonValue | undefined | null
 }
 
 export type VariablesSchema = AudioVariablesSchema &
@@ -44,22 +44,26 @@ export class Variables {
    * @description Updates or removes variable for current instance
    */
   public readonly set = (variables: Partial<VariablesSchema>): void => {
-    const newVariables: Partial<VariablesSchema> = {}
-    //const changes: Partial<VariablesSchema> = {}
+    const oldNames = Object.keys(this.currentVariables)
+    const newNames = Object.keys(variables)
+    let changes: InstanceVariableValue = {}
 
-    /*    for (const name in variables) {
-      if (this.currentVariables[name] !== variables[name]) changes[name] = variables[name]
-      newVariables[name] = variables[name]
+    if (this.instance.config.debugVariableDiffCheck) {
+      oldNames.forEach((key) => {
+        const variableName = key as keyof VariablesSchema
+        if (!newNames.includes(variableName)) changes[variableName] = undefined
+      })
+
+      newNames.forEach((key) => {
+        const variableName = key as keyof VariablesSchema
+        if (variables[variableName] !== this.currentVariables[variableName]) changes[variableName] = variables[variableName]
+      })
+    } else {
+      changes = variables
     }
 
-    for (const name in this.currentVariables) {
-      if (variables[name] === undefined) {
-        changes[name] = undefined
-      }
-    }*/
-
-    this.currentVariables = newVariables
-    this.instance.setVariableValues(variables)
+    this.currentVariables = variables
+    this.instance.setVariableValues(changes as Partial<VariablesSchema>)
 
     if (this.instance.apiProcessing.hold) {
       this.instance.apiProcessing.variables = new Date().getTime()

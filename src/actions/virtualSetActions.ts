@@ -4,10 +4,13 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type VirtualSetActionsSchema = {
-  virtualSet: CompanionActionSchema<{
-    input: string
-    value: '1' | '2' | '3' | '4'
-  }>
+  virtualSet: CompanionActionSchema<
+    {
+      input: string
+      value: '1' | '2' | '3' | '4'
+    },
+    void
+  >
 }
 
 export const getVirtualSetActions = (instance: VMixInstance, _sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<VirtualSetActionsSchema> => {

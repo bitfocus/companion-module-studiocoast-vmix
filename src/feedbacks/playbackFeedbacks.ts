@@ -53,6 +53,7 @@ export const getPlaybackFeedbacks = (instance: VMixInstance): CompanionFeedbackD
       type: 'advanced',
       name: 'Playback - Video Timer',
       description: 'Indicate time remaining on video input',
+      affectedProperties: ['color'],
       options: [
         options.input,
         {

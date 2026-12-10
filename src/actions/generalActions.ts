@@ -4,25 +4,49 @@ import type VMixInstance from '../index.js'
 import type { EmptyOptions } from 'src/utils.js'
 
 export type GeneralActionsSchema = {
-  keyPress: CompanionActionSchema<{
-    value: string
-  }>
-  sendKeys: CompanionActionSchema<{
-    value: string
-  }>
-  tbar: CompanionActionSchema<{
-    value: string
-  }>
-  dynamic: CompanionActionSchema<{
-    type: 'Input' | 'Value'
-    number: '1' | '2' | '3' | '4'
-    value: string
-  }>
+  keyPress: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  sendKeys: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  tbar: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  dynamic: CompanionActionSchema<
+    {
+      type: 'Input' | 'Value'
+      number: '1' | '2' | '3' | '4'
+      value: string
+    },
+    void
+  >
   activatorRefresh: EmptyOptions
   callManagerShowHide: EmptyOptions
-  vMixConnection: CompanionActionSchema<{
-    type: 'Connect' | 'Disconnect' | 'Reconnect'
-  }>
+  vMixConnection: CompanionActionSchema<
+    {
+      type: 'Connect' | 'Disconnect' | 'Reconnect'
+    },
+    void
+  >
+  setProductionClock: CompanionActionSchema<
+    {
+      setting: 'Message' | 'Type'
+      number: 1 | 2
+      message: string
+      type: 'Clock' | 'Event' | 'Recording' | 'Streaming' | 'TimeRemaining' | 'Message'
+    },
+    void
+  >
 }
 
 export const getGeneralActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<GeneralActionsSchema> => {
@@ -150,7 +174,7 @@ export const getGeneralActions = (instance: VMixInstance, sendBasicCommand: Send
             { id: 'Disconnect', label: 'Disconnect' },
             { id: 'Reconnect', label: 'Reconnect' },
           ],
-          expressionDescription: `Valid Values: 'Connect','Disconnect', or'Reconnect'`,
+          expressionDescription: `Valid Values: 'Connect', 'Disconnect', or'Reconnect'`,
         },
       ],
       callback: (action) => {
@@ -166,6 +190,66 @@ export const getGeneralActions = (instance: VMixInstance, sendBasicCommand: Send
         }
       },
     },
+
+    setProductionClock: {
+      name: 'General - Set Production Clock Message / Type',
+      description: 'Send a key press to vMix',
+      options: [
+        {
+          type: 'dropdown',
+          label: 'Setting',
+          id: 'setting',
+          default: 'Message',
+          choices: [
+            { id: 'Message', label: 'Message' },
+            { id: 'Type', label: 'Type' },
+          ],
+          disableAutoExpression: true,
+        },
+        {
+          type: 'dropdown',
+          label: 'Clock Number',
+          id: 'number',
+          default: '1',
+          choices: [
+            { id: 1, label: '1' },
+            { id: 2, label: '2' },
+          ],
+          expressionDescription: `Valid Values: 1 or 2`,
+        },
+        {
+          type: 'textinput',
+          label: 'Message',
+          description: 'Message for clock set to Message type',
+          id: 'message',
+          default: '',
+          useVariables: true,
+          isVisibleExpression: `$(options:setting) === 'Message'`,
+        },
+        {
+          type: 'dropdown',
+          label: 'Clock Type',
+          id: 'type',
+          default: 'Clock',
+          choices: [
+            { id: 'Clock', label: 'Clock' },
+            { id: 'Event', label: 'Event' },
+            { id: 'Recording', label: 'Recording' },
+            { id: 'Streaming', label: 'Streaming' },
+            { id: 'TimeRemaining', label: 'TimeRemaining' },
+            { id: 'Message', label: 'Message' },
+          ],
+          expressionDescription: `Valid Values: 'Clock', 'Event', 'Recording', 'Streaming', 'TimeRemaining', 'Message'`,
+          isVisibleExpression: `$(options:setting) === 'Type'`,
+        },
+      ],
+      callback: async (action) => {
+        const cmd = `SetProductionClock${action.options.number}${action.options.setting}`
+        const value = action.options.setting === 'Message' ? action.options.message : action.options.type
+
+        return instance.tcp.sendCommand(`FUNCTION ${cmd} Value=${value}`)
+      },
+    },
   }
 }
 
@@ -177,4 +261,5 @@ export const vMixGeneralFunctions: ActionFunctionsList<GeneralActionsSchema> = {
   activatorRefresh: ['ActivatorRefresh'],
   callManagerShowHide: ['CallManagerShowHide'],
   vMixConnection: [],
+  setProductionClock: ['SetProductionClock1Message', 'SetProductionClock1Type', 'SetProductionClock2Message', 'SetProductionClock2Type'],
 }

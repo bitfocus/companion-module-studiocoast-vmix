@@ -208,4 +208,39 @@ const upgradeV5_0_5: CompanionStaticUpgradeScript<Config> = (_context, props): C
   return changes
 }
 
-export default [upgradeV5_0_0, upgradeV5_0_3, upgradeV5_0_5]
+const upgradeV5_1_0: CompanionStaticUpgradeScript<Config> = (_context, props): CompanionStaticUpgradeResult<Config, undefined> => {
+  const changes: CompanionStaticUpgradeResult<Config, undefined> = {
+    updatedConfig: null,
+    updatedSecrets: null,
+    updatedActions: [],
+    updatedFeedbacks: [],
+  }
+
+  for (const action of props.actions) {
+    let changed = false
+
+    if (action.actionId === 'replayExportLastEvent') {
+      changed = true
+      action.actionId = ''
+      action.options.type = { isExpression: false, value: 'Last' }
+    }
+
+    if (changed) changes.updatedActions.push(action)
+  }
+
+  if (props.config) {
+    if (props.config.replayPollInterval === undefined) {
+      props.config.replayPollInterval = props.config.apiPollInterval === 0 ? 0 : 1000
+    }
+
+    if (props.config.debugVariableDiffCheck === undefined) {
+      props.config.debugVariableDiffCheck = false
+    }
+
+    changes.updatedConfig = props.config
+  }
+
+  return changes
+}
+
+export default [upgradeV5_0_0, upgradeV5_0_3, upgradeV5_0_5, upgradeV5_1_0]

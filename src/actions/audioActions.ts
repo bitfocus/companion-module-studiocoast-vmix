@@ -4,101 +4,168 @@ import { type AudioBusOption, type AudioBusMasterOption, type AudioBusMasterHead
 import type VMixInstance from '../index.js'
 
 export type AudioActionsSchema = {
-  audioBus: CompanionActionSchema<{
-    input: string
-    value: AudioBusMasterOption
-    functionID: 'AudioBus' | 'AudioBusOn' | 'AudioBusOff'
-  }>
-  busXSendToMaster: CompanionActionSchema<{
-    value: AudioBusOption
-    functionID: 'BusXSendToMaster' | 'BusXSendToMasterOn' | 'BusXSendToMasterOff'
-  }>
-  busXAudio: CompanionActionSchema<{
-    value: AudioBusMasterOption
-    functionID: 'BusXAudio' | 'BusXAudioOn' | 'BusXAudioOff'
-  }>
-  busXAudioPlugin: CompanionActionSchema<{
-    value: AudioBusMasterOption
-    functionID: 'BusXAudioPluginOnOff' | 'BusXAudioPluginOn' | 'BusXAudioPluginOff' | 'BusXAudioPluginShow'
-    plugin: number
-  }>
-  audio: CompanionActionSchema<{
-    input: string
-    functionID: 'Audio' | 'AudioOn' | 'AudioOff'
-  }>
-  audioAuto: CompanionActionSchema<{
-    input: string
-    functionID: 'AudioAuto' | 'AudioAutoOn' | 'AudioAutoOff'
-  }>
-  busXSolo: CompanionActionSchema<{
-    value: AudioBusOption
-    functionID: 'BusXSolo' | 'BusXSoloOn' | 'BusXSoloOff'
-  }>
-  solo: CompanionActionSchema<{
-    input: string
-    functionID: 'Solo' | 'SoloOn' | 'SoloOff'
-  }>
-  setInputVolume: CompanionActionSchema<{
-    input: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: string
-  }>
-  setBusVolumeFade: CompanionActionSchema<{
-    value: AudioBusMasterOption
-    fadeVol: string
-    fadeTime: string
-  }>
-  setVolumeFade: CompanionActionSchema<{
-    fadeMin: string
-    fadeTime: string
-    input: string
-  }>
-  setBusVolume: CompanionActionSchema<{
-    value: AudioBusMasterHeadphonesOption
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: string
-  }>
-  audioPlugin: CompanionActionSchema<{
-    input: string
-    value: number
-    functionID: 'AudioPluginOnOff' | 'AudioPluginOn' | 'AudioPluginOff' | 'AudioPluginShow'
-  }>
-  audioChannelMatrixApplyPreset: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  setVolumeBusMixer: CompanionActionSchema<{
-    input: string
-    value: AudioBusMasterOption
-    amount: number
-  }>
-  setVolumeChannel: CompanionActionSchema<{
-    input: string
-    channel: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: string
-  }>
-  setVolumeChannelMixer: CompanionActionSchema<{
-    input: string
-    channel: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: string
-  }>
-  setBalance: CompanionActionSchema<{
-    input: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: number
-  }>
-  setGain: CompanionActionSchema<{
-    input: string
-    channel: 'Both' | '1' | '2'
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    amount: number
-  }>
-  soloPFL: CompanionActionSchema<{
-    input: string
-    functionID: 'SoloPFL' | 'SoloPFLOn' | 'SoloPFLOff'
-  }>
+  audioBus: CompanionActionSchema<
+    {
+      input: string
+      value: AudioBusMasterOption
+      functionID: 'AudioBus' | 'AudioBusOn' | 'AudioBusOff'
+    },
+    void
+  >
+  busXSendToMaster: CompanionActionSchema<
+    {
+      value: AudioBusOption
+      functionID: 'BusXSendToMaster' | 'BusXSendToMasterOn' | 'BusXSendToMasterOff'
+    },
+    void
+  >
+  busXAudio: CompanionActionSchema<
+    {
+      value: AudioBusMasterOption
+      functionID: 'BusXAudio' | 'BusXAudioOn' | 'BusXAudioOff'
+    },
+    void
+  >
+  busXAudioPlugin: CompanionActionSchema<
+    {
+      value: AudioBusMasterOption
+      functionID: 'BusXAudioPluginOnOff' | 'BusXAudioPluginOn' | 'BusXAudioPluginOff' | 'BusXAudioPluginShow'
+      plugin: number
+    },
+    void
+  >
+  audio: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'Audio' | 'AudioOn' | 'AudioOff'
+    },
+    void
+  >
+  audioAuto: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'AudioAuto' | 'AudioAutoOn' | 'AudioAutoOff'
+    },
+    void
+  >
+  busXSolo: CompanionActionSchema<
+    {
+      value: AudioBusOption
+      functionID: 'BusXSolo' | 'BusXSoloOn' | 'BusXSoloOff'
+    },
+    void
+  >
+  solo: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'Solo' | 'SoloOn' | 'SoloOff'
+    },
+    void
+  >
+  setInputVolume: CompanionActionSchema<
+    {
+      input: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: string
+    },
+    void
+  >
+  setBusVolumeFade: CompanionActionSchema<
+    {
+      value: AudioBusMasterOption
+      fadeVol: string
+      fadeTime: string
+    },
+    void
+  >
+  setVolumeFade: CompanionActionSchema<
+    {
+      fadeMin: string
+      fadeTime: string
+      input: string
+    },
+    void
+  >
+  setBusGain: CompanionActionSchema<
+    {
+      value: AudioBusMasterOption
+      gain: number
+    },
+    void
+  >
+  setBusVolume: CompanionActionSchema<
+    {
+      value: AudioBusMasterHeadphonesOption
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: string
+    },
+    void
+  >
+  audioPlugin: CompanionActionSchema<
+    {
+      input: string
+      value: number
+      functionID: 'AudioPluginOnOff' | 'AudioPluginOn' | 'AudioPluginOff' | 'AudioPluginShow'
+    },
+    void
+  >
+  audioChannelMatrixApplyPreset: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  setVolumeBusMixer: CompanionActionSchema<
+    {
+      input: string
+      value: AudioBusMasterOption
+      amount: number
+    },
+    void
+  >
+  setVolumeChannel: CompanionActionSchema<
+    {
+      input: string
+      channel: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: string
+    },
+    void
+  >
+  setVolumeChannelMixer: CompanionActionSchema<
+    {
+      input: string
+      channel: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: string
+    },
+    void
+  >
+  setBalance: CompanionActionSchema<
+    {
+      input: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: number
+    },
+    void
+  >
+  setGain: CompanionActionSchema<
+    {
+      input: string
+      channel: 'Both' | '1' | '2'
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      amount: number
+    },
+    void
+  >
+  soloPFL: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'SoloPFL' | 'SoloPFLOn' | 'SoloPFLOff'
+    },
+    void
+  >
   soloAllOff: EmptyOptions
   audioMixerShowHide: EmptyOptions
 }
@@ -429,6 +496,29 @@ export const getAudioActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const fadeTime = action.options.fadeTime
 
         return instance.tcp.sendCommand(`FUNCTION SetVolumeFade Value=${fadeMin},${fadeTime}&input=${encodeURIComponent(input)}`)
+      },
+    },
+
+    setBusGain: {
+      name: 'Audio - Set Bus Gain',
+      description: 'Sets the gain on an Audio Bus',
+      options: [
+        options.audioBusMaster,
+        {
+          type: 'number',
+          label: 'Value',
+          id: 'gain',
+          description: 'Gain dB 0 to 24',
+          default: 0,
+          min: 0,
+          max: 24,
+        },
+      ],
+      callback: async (action) => {
+        const selected = action.options.value === 'Selected' ? instance.routingData.bus : action.options.value
+        const bus = selected === 'Master' ? 'Master' : `Bus${selected}`
+
+        return instance.tcp.sendCommand(`FUNCTION Set${bus}Gain Value=${action.options.gain}`)
       },
     },
 
@@ -823,6 +913,7 @@ export const vMixAudioFunctions: ActionFunctionsList<AudioActionsSchema> = {
   busXSolo: ['BusXSolo', 'BusXSoloOn', 'BusXSoloOff'],
   solo: ['Solo', 'SoloOn', 'SoloOff'],
   setInputVolume: ['SetVolume'],
+  setBusGain: ['SetBusAGain', 'SetBusBGain', 'SetBusCGain', 'SetBusDGain', 'SetBusEGain', 'SetBusFGain', 'SetBusGGain', 'SetMasterGain'],
   setBusVolumeFade: [
     'SetMasterVolumeFade',
     'SetBusAVolumeFade',

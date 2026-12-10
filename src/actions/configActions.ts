@@ -2,14 +2,20 @@ import type { CompanionActionDefinitions, CompanionActionSchema } from '@compani
 import type VMixInstance from '../index.js'
 
 export type ConfigActionsSchema = {
-  configSetHost: CompanionActionSchema<{
-    value: string
-    reconnect: boolean
-  }>
-  configSetPort: CompanionActionSchema<{
-    value: number
-    reconnect: boolean
-  }>
+  configSetHost: CompanionActionSchema<
+    {
+      value: string
+      reconnect: boolean
+    },
+    void
+  >
+  configSetPort: CompanionActionSchema<
+    {
+      value: number
+      reconnect: boolean
+    },
+    void
+  >
 }
 
 export const getConfigActions = (instance: VMixInstance): CompanionActionDefinitions<ConfigActionsSchema> => {

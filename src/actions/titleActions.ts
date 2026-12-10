@@ -4,95 +4,140 @@ import { TITLEANIMATIONPAGE, options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type TitleActionsSchema = {
-  controlCountdown: CompanionActionSchema<{
-    functionID: 'StartCountdown' | 'StopCountdown' | 'PauseCountdown' | 'SuspendCountdown'
-    input: string
-    selectedIndex: string
-  }>
-  setCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  changeCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  adjustCountdown: CompanionActionSchema<{
-    value: string
-    input: string
-    selectedIndex: string
-  }>
-  setText: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    value: string
-    encode: boolean
-  }>
-  setTextColor: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-  }>
-  setTextVisible: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Toggle' | 'On' | 'Off'
-  }>
-  setColor: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-  }>
-  setImage: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: string
-    encode: boolean
-  }>
-  setImageVisible: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    adjustment: 'Toggle' | 'On' | 'Off'
-  }>
-  selectTitlePreset: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  titlePreset: CompanionActionSchema<{
-    input: string
-    functionID: 'NextTitlePreset' | 'PreviousTitlePreset'
-  }>
-  titleBeginAnimation: CompanionActionSchema<{
-    input: string
-    value:
-      | 'TransitionIn'
-      | 'TransitionOut'
-      | 'Page1'
-      | 'Page2'
-      | 'Page3'
-      | 'Page4'
-      | 'Page5'
-      | 'Page6'
-      | 'Page7'
-      | 'Page8'
-      | 'Page9'
-      | 'Page10'
-      | 'Continuous'
-      | 'DataChangeIn'
-      | 'DataChangeOut'
-  }>
-  titleRender: CompanionActionSchema<{
-    input: string
-    functionID: 'PauseRender' | 'ResumeRender'
-  }>
-  setTickerSpeed: CompanionActionSchema<{
-    input: string
-    selectedIndex: string
-    value: number
-  }>
+  controlCountdown: CompanionActionSchema<
+    {
+      functionID: 'StartCountdown' | 'StopCountdown' | 'PauseCountdown' | 'SuspendCountdown'
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  setCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  changeCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  adjustCountdown: CompanionActionSchema<
+    {
+      value: string
+      input: string
+      selectedIndex: string
+    },
+    void
+  >
+  setText: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      value: string
+      encode: boolean
+    },
+    void
+  >
+  setTextColor: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+    },
+    void
+  >
+  setTextVisible: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Toggle' | 'On' | 'Off'
+    },
+    void
+  >
+  setColor: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+    },
+    void
+  >
+  setImage: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: string
+      encode: boolean
+    },
+    void
+  >
+  setImageVisible: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      adjustment: 'Toggle' | 'On' | 'Off'
+    },
+    void
+  >
+  selectTitlePreset: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  titlePreset: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'NextTitlePreset' | 'PreviousTitlePreset'
+    },
+    void
+  >
+  titleBeginAnimation: CompanionActionSchema<
+    {
+      input: string
+      value:
+        | 'TransitionIn'
+        | 'TransitionOut'
+        | 'Page1'
+        | 'Page2'
+        | 'Page3'
+        | 'Page4'
+        | 'Page5'
+        | 'Page6'
+        | 'Page7'
+        | 'Page8'
+        | 'Page9'
+        | 'Page10'
+        | 'Continuous'
+        | 'DataChangeIn'
+        | 'DataChangeOut'
+    },
+    void
+  >
+  titleRender: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'PauseRender' | 'ResumeRender'
+    },
+    void
+  >
+  setTickerSpeed: CompanionActionSchema<
+    {
+      input: string
+      selectedIndex: string
+      value: number
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Title')
@@ -129,7 +174,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
       callback: async (action) => {
         const index = action.options.selectedIndex
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION ${action.options.functionID} Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${encodeURIComponent(index)}`)
@@ -161,7 +205,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION SetCountdown Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${encodeURIComponent(index)}&value=${value}`)
@@ -193,7 +236,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10))
 
         return instance.tcp.sendCommand(
@@ -227,7 +269,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         const value = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         // Check if value is valid
@@ -271,7 +312,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         let text = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         if (action.options.adjustment === 'Set') {
@@ -390,7 +430,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
 
         if (!value.includes('#')) value = '#' + value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(`FUNCTION SetColor Input=${encodeURIComponent(action.options.input)}&${indexNaNCheck}=${index}&Value=${encodeURIComponent(value)}`)
@@ -429,7 +468,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
         const index = action.options.selectedIndex
         let image = action.options.value
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         if (action.options.encode) image = encodeURIComponent(image)
@@ -466,7 +504,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
       callback: async (action) => {
         const index = action.options.selectedIndex
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(index, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         let visibility = 'SetImageVisible'
@@ -597,7 +634,6 @@ export const getTitleActions = (instance: VMixInstance, sendBasicCommand: SendBa
 
         if (input === null) return
 
-        // Check if layer is a name or an index to switch between SelectedName and SelectedIndex
         const indexNaNCheck = isNaN(parseInt(action.options.selectedIndex, 10)) ? 'SelectedName' : 'SelectedIndex'
 
         return instance.tcp.sendCommand(
@@ -614,9 +650,9 @@ export const vMixTitleFunctions: ActionFunctionsList<TitleActionsSchema> = {
   changeCountdown: ['ChangeCountdown'],
   adjustCountdown: ['AdjustCountdown'],
   setText: ['SetText'],
-  setTextColor: ['SetTextColour'],
+  setTextColor: ['SetTextColor', 'SetTextColour'],
   setTextVisible: ['SetTextVisible', 'SetTextVisibleOn', 'SetTextVisibleOff'],
-  setColor: ['SetColor'],
+  setColor: ['SetColor', 'SetColour'],
   setImage: ['SetImage'],
   setImageVisible: ['SetImageVisible', 'SetImageVisibleOn', 'SetImageVisibleOff'],
   selectTitlePreset: ['SelectTitlePreset'],

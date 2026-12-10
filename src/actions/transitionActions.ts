@@ -4,35 +4,56 @@ import { type MixOptionEntry, options, TRANSITIONS } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type TransitionActionsSchema = {
-  programCut: CompanionActionSchema<{
-    input: string
-    mix: MixOptionEntry
-  }>
-  transitionMix: CompanionActionSchema<{
-    mix: MixOptionEntry
-    functionID: (typeof TRANSITIONS)[number]
-    duration: string
-    input?: string
-  }>
-  transition: CompanionActionSchema<{
-    functionID: `Transition${number}` | `Stinger${number}`
-    mix: MixOptionEntry
-  }>
-  setTransitionEffect: CompanionActionSchema<{
-    functionID: 'SetTransitionEffect1' | 'SetTransitionEffect2' | 'SetTransitionEffect3' | 'SetTransitionEffect4'
-    value: (typeof TRANSITIONS)[number]
-  }>
-  setTransitionDuration: CompanionActionSchema<{
-    functionID: 'SetTransitionDuration1' | 'SetTransitionDuration2' | 'SetTransitionDuration3' | 'SetTransitionDuration4'
-    value: number
-  }>
-  quickPlay: CompanionActionSchema<{
-    input: string
-  }>
-  setStingerGTInput: CompanionActionSchema<{
-    input: string
-    stinger: number
-  }>
+  programCut: CompanionActionSchema<
+    {
+      input: string
+      mix: MixOptionEntry
+    },
+    void
+  >
+  transitionMix: CompanionActionSchema<
+    {
+      mix: MixOptionEntry
+      functionID: (typeof TRANSITIONS)[number]
+      duration: string
+      input?: string
+    },
+    void
+  >
+  transition: CompanionActionSchema<
+    {
+      functionID: `Transition${number}` | `Stinger${number}`
+      mix: MixOptionEntry
+    },
+    void
+  >
+  setTransitionEffect: CompanionActionSchema<
+    {
+      functionID: 'SetTransitionEffect1' | 'SetTransitionEffect2' | 'SetTransitionEffect3' | 'SetTransitionEffect4'
+      value: (typeof TRANSITIONS)[number]
+    },
+    void
+  >
+  setTransitionDuration: CompanionActionSchema<
+    {
+      functionID: 'SetTransitionDuration1' | 'SetTransitionDuration2' | 'SetTransitionDuration3' | 'SetTransitionDuration4'
+      value: number
+    },
+    void
+  >
+  quickPlay: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
+  setStingerGTInput: CompanionActionSchema<
+    {
+      input: string
+      stinger: number
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Transition')

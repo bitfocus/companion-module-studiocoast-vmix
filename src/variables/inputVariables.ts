@@ -1,6 +1,6 @@
 import type { CompanionVariableDefinition, CompanionVariableDefinitions, JsonValue } from '@companion-module/base'
 import type VMixInstance from '../index.js'
-import { calcDuration, calcRemaining, volumeTodB, volumeToLinear } from '../utils.js'
+import { calcDuration, calcRemaining, formatTime, volumeTodB, volumeToLinear } from '../utils.js'
 
 export type InputVariablesSchema = Partial<{
   input_any_solo: string
@@ -16,13 +16,22 @@ export type InputVariablesSchema = Partial<{
   [key: `input_${string}_mute`]: string
   [key: `input_${string}_audio`]: string
   [key: `input_${string}_solo`]: string
-  [key: `input_${string}_duration`]: string
-  [key: `input_${string}_position`]: string
-  [key: `input_${string}_remaining`]: string
+  [key: `input_${string}_duration`]: string | number
+  [key: `input_${string}_position`]: string | number
+  [key: `input_${string}_remaining`]: string | number
   [key: `input_${string}_remaining_ss`]: string
   [key: `input_${string}_remaining_ss.ms`]: string
   [key: `input_${string}_remaining_mm.ss`]: string
   [key: `input_${string}_remaining_mm.ss.ms`]: string
+  [key: `input_${string}_total_duration`]: number
+  [key: `input_${string}_total_duration_mm.ss`]: string
+  [key: `input_${string}_total_duration_mm.ss.ms`]: string
+  [key: `input_${string}_total_position`]: number
+  [key: `input_${string}_total_position_mm.ss`]: string
+  [key: `input_${string}_total_position_mm.ss.ms`]: string
+  [key: `input_${string}_total_remaining`]: number
+  [key: `input_${string}_total_remaining_mm.ss`]: string
+  [key: `input_${string}_total_remaining_mm.ss.ms`]: string
   [key: `input_${string}_layer_${number}_name`]: string
   [key: `input_${string}_layer_${number}_number`]: number | string
   [key: `input_${string}_layer_${number}_key`]: string
@@ -144,6 +153,20 @@ export const inputDefinitions = (instance: VMixInstance): CompanionVariableDefin
         inputSet.set(`input_${type}_remaining_ss.ms`, { name: `Input ${title} Remaining ss.ms` })
         inputSet.set(`input_${type}_remaining_mm.ss`, { name: `Input ${title} Remaining mm:ss` })
         inputSet.set(`input_${type}_remaining_mm.ss.ms`, { name: `Input ${title} Remaining mm:ss.ms` })
+      }
+
+      if (input.totalDuration !== undefined) {
+        inputSet.set(`input_${type}_total_duration`, { name: `Input ${title} Total Duration` })
+        inputSet.set(`input_${type}_total_duration_mm.ss`, { name: `Input ${title} Total Duration mm:ss` })
+        inputSet.set(`input_${type}_total_duration_mm.ss.ms`, { name: `Input ${title} Total Duration mm:ss.ms` })
+
+        inputSet.set(`input_${type}_total_position`, { name: `Input ${title} Total Position` })
+        inputSet.set(`input_${type}_total_position_mm.ss`, { name: `Input ${title} Total Position mm:ss` })
+        inputSet.set(`input_${type}_total_position_mm.ss.ms`, { name: `Input ${title} Total Position mm:ss.ms` })
+
+        inputSet.set(`input_${type}_total_remaining`, { name: `Input ${title} Total Remaining` })
+        inputSet.set(`input_${type}_total_remaining_mm.ss`, { name: `Input ${title} Total Remaining mm:ss` })
+        inputSet.set(`input_${type}_total_remaining_mm.ss.ms`, { name: `Input ${title} Total Remaining mm:ss.ms` })
       }
 
       if (instance.config.variablesShowInputLayers) {
@@ -385,6 +408,20 @@ export const inputValues = async (instance: VMixInstance): Promise<InputVariable
         variables[`input_${type}_remaining_ss.ms`] = inputRemaining.ssms
         variables[`input_${type}_remaining_mm.ss`] = inputRemaining.mmss
         variables[`input_${type}_remaining_mm.ss.ms`] = inputRemaining.mmssms
+      }
+
+      if (input.totalDuration !== undefined && input.totalPosition !== undefined && input.totalRemaining !== undefined) {
+        variables[`input_${type}_total_duration`] = input.totalDuration
+        variables[`input_${type}_total_duration_mm.ss`] = formatTime(input.totalDuration, 'ms', 'mm:ss')
+        variables[`input_${type}_total_duration_mm.ss.ms`] = formatTime(input.totalDuration, 'ms', 'mm:ss.ms')
+
+        variables[`input_${type}_total_position`] = input.totalPosition
+        variables[`input_${type}_total_position_mm.ss`] = formatTime(input.totalPosition, 'ms', 'mm:ss')
+        variables[`input_${type}_total_position_mm.ss.ms`] = formatTime(input.totalPosition, 'ms', 'mm:ss.ms')
+
+        variables[`input_${type}_total_remaining`] = input.totalRemaining
+        variables[`input_${type}_total_remaining_mm.ss`] = formatTime(input.totalRemaining, 'ms', 'mm:ss')
+        variables[`input_${type}_total_remaining_mm.ss.ms`] = formatTime(input.totalRemaining, 'ms', 'mm:ss.ms')
       }
 
       if (instance.config.variablesShowInputPosition) {

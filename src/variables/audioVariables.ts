@@ -18,6 +18,7 @@ export type AudioVariablesSchema = {
   [key: `bus_${string}_mute`]: string
   [key: `bus_${string}_solo`]: string
   [key: `bus_${string}_sendtomaster`]: string
+  [key: `bus_${string}_gain`]: number
 }
 
 export const audioDefinitions = (instance: VMixInstance): CompanionVariableDefinitions<AudioVariablesSchema> => {
@@ -54,6 +55,8 @@ export const audioDefinitions = (instance: VMixInstance): CompanionVariableDefin
           definitions[`bus_${bus.toLowerCase()}_sendtomaster`] = { name: `Bus ${bus} Send to Master` }
         }
       }
+
+      definitions[`bus_${bus.toLowerCase()}_gain`] = { name: `Bus ${bus} Gain dB` }
     })
   }
 
@@ -126,6 +129,8 @@ export const audioValues = async (instance: VMixInstance): Promise<AudioVariable
         variables[`bus_${id.toLowerCase()}_solo`] = audioBus?.solo ? 'true' : 'false'
         variables[`bus_${id.toLowerCase()}_sendtomaster`] = audioBus?.sendToMaster ? 'true' : 'false'
       }
+
+      variables[`bus_${id.toLowerCase()}_gain`] = audioBus?.gain || 0
     })
   }
 

@@ -17,6 +17,17 @@ interface DataSourceInput {
   loop: 'Loop' | ''
 }
 
+interface FlatReplayEvent {
+  number: number
+  name: string
+  id: number
+  speed: number
+  inPoint: number
+  outPoint: number
+  [key: `camera${number}Tag`]: string
+  [key: `camera${number}Enabled`]: boolean
+}
+
 interface Endpoints {
   GET: {
     [endpoint: string]: () => void | Promise<void>
@@ -225,6 +236,51 @@ export const httpHandler = async (instance: VMixInstance, request: CompanionHTTP
     }
   }
 
+  const getReplay = () => {
+    const data = instance.data.replay.channels
+
+    response.status = 200
+    response.body = JSON.stringify(data)
+  }
+
+  const getReplayEvents = () => {
+    const flat = request.query.flat === 'true'
+    const data = instance.data.replayEvents
+
+    if (flat) {
+      const flatData: FlatReplayEvent[] = []
+
+      instance.data.replayEvents.forEach((list) => {
+        list.events.forEach((event) => {
+          const entry: FlatReplayEvent = {
+            number: list.number,
+            name: list.name,
+            id: event.id,
+            speed: event.speed,
+            inPoint: event.inPoint,
+            outPoint: event.outPoint,
+          }
+
+          event.description.forEach((tag, i) => {
+            entry[`camera${i + 1}Tag`] = tag
+          })
+
+          event.selectedAngles.forEach((enabled, i) => {
+            entry[`camera${i + 1}Enabled`] = enabled
+          })
+
+          flatData.push(entry)
+        })
+      })
+
+      response.status = 200
+      response.body = JSON.stringify(flatData, null, 2)
+    } else {
+      response.status = 200
+      response.body = JSON.stringify(data, null, 2)
+    }
+  }
+
   const endpoints: Endpoints = {
     GET: {
       data: getData,
@@ -233,6 +289,8 @@ export const httpHandler = async (instance: VMixInstance, request: CompanionHTTP
       transitions: getTransitions,
       variables: getVariables,
       variabledef: getVariableDefinitions,
+      replay: getReplay,
+      replayevents: getReplayEvents,
     },
     POST: {
       actions: postActions,

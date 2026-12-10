@@ -3,12 +3,15 @@ import type { ActionFunctionsList, SendBasicCommand } from './actions.js'
 import type VMixInstance from '../index.js'
 
 export type OverlayActionsSchema = {
-  overlayFunctions: CompanionActionSchema<{
-    type: 'OverlayInput' | 'PreviewOverlayInput' | 'In' | 'Last' | 'Out' | 'Off' | 'Zoom' | 'OverlayInputAllOff'
-    input: string
-    overlay: string
-    mix: (number | string)[]
-  }>
+  overlayFunctions: CompanionActionSchema<
+    {
+      type: 'OverlayInput' | 'PreviewOverlayInput' | 'In' | 'Last' | 'Out' | 'Off' | 'Zoom' | 'OverlayInputAllOff'
+      input: string
+      overlay: string
+      mix: (number | string)[]
+    },
+    void
+  >
 }
 
 export const getOverlayActions = (instance: VMixInstance, _sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<OverlayActionsSchema> => {

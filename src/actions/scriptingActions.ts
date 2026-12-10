@@ -4,21 +4,33 @@ import type { EmptyOptions } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type ScriptingActionsSchema = {
-  command: CompanionActionSchema<{
-    command: string
-    encode: boolean
-  }>
-  scriptStart: CompanionActionSchema<{
-    value: string
-  }>
-  scriptStop: CompanionActionSchema<{
-    value: string
-  }>
+  command: CompanionActionSchema<
+    {
+      command: string
+      encode: boolean
+    },
+    void
+  >
+  scriptStart: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  scriptStop: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
   scriptStopAll: EmptyOptions
-  scriptDynamic: CompanionActionSchema<{
-    functionID: 'ScriptStartDynamic' | 'ScriptStopDynamic'
-    value: string
-  }>
+  scriptDynamic: CompanionActionSchema<
+    {
+      functionID: 'ScriptStartDynamic' | 'ScriptStopDynamic'
+      value: string
+    },
+    void
+  >
 }
 
 export const getScriptingActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<ScriptingActionsSchema> => {

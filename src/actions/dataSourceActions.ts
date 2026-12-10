@@ -3,23 +3,38 @@ import type { ActionFunctionsList, SendBasicCommand } from './actions.js'
 import type VMixInstance from '../index.js'
 
 export type DataSourceActionsSchema = {
-  dataSourceAutoNext: CompanionActionSchema<{
-    functionID: 'DataSourceAutoNextOn' | 'DataSourceAutoNextOff' | 'DataSourceAutoNextOnOff'
-    value: string
-  }>
-  dataSourceNextRow: CompanionActionSchema<{
-    value: string
-  }>
-  dataSourcePreviousRow: CompanionActionSchema<{
-    value: string
-  }>
-  dataSourceSelectRow: CompanionActionSchema<{
-    value: string
-  }>
-  dataSourcePlayPause: CompanionActionSchema<{
-    functionID: 'DataSourcePlayPause' | 'DataSourcePlay' | 'DataSourcePause'
-    value: string
-  }>
+  dataSourceAutoNext: CompanionActionSchema<
+    {
+      functionID: 'DataSourceAutoNextOn' | 'DataSourceAutoNextOff' | 'DataSourceAutoNextOnOff'
+      value: string
+    },
+    void
+  >
+  dataSourceNextRow: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  dataSourcePreviousRow: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  dataSourceSelectRow: CompanionActionSchema<
+    {
+      value: string
+    },
+    void
+  >
+  dataSourcePlayPause: CompanionActionSchema<
+    {
+      functionID: 'DataSourcePlayPause' | 'DataSourcePlay' | 'DataSourcePause'
+      value: string
+    },
+    void
+  >
 }
 
 export const getDataSourceActions = (_instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<DataSourceActionsSchema> => {

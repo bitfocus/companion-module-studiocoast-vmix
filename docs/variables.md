@@ -321,25 +321,41 @@ Note: Input Names in variable IDs support `a to z`, `0 to 9`, `-`, `_`, and `.`.
 
 # Replay Variables
 
-| Variable            |
-| ------------------- |
-| replay_recording    |
-| replay_live         |
-| replay_forward      |
-| replay_channel_mode |
-| replay_events       |
-| replay_eventsa      |
-| replay_eventsb      |
-| replay_cameraa      |
-| replay_camerab      |
-| replay_quad_view    |
-| replay_speed        |
-| replay_speeda       |
-| replay_speedb       |
-| replay_timecode     |
-| replay_timecodea    |
-| replay_timecodeb    |
-| replay_json         |
+`Channel` = `a` or `b`
+
+| Variable                             |
+| ------------------------------------ |
+| replay_recording                     |
+| replay_live                          |
+| replay_forward                       |
+| replay_channel_mode                  |
+| replay_events                        |
+| replay_eventsa                       |
+| replay_eventsb                       |
+| replay_events_json                   |
+| replay_cameraa                       |
+| replay_camerab                       |
+| replay_quad_view                     |
+| replay_speed                         |
+| replay_speeda                        |
+| replay_speedb                        |
+| replay_timecode                      |
+| replay_timecodea                     |
+| replay_timecodeb                     |
+| replay_json                          |
+| replay_channel_a                     |
+| replay_channel_b                     |
+| replay_channel\_`Channel`\_events    |
+| replay_channel\_`Channel`\_playing   |
+| replay_channel\_`Channel`\_camera    |
+| replay_channel\_`Channel`\_clips     |
+| replay_channel\_`Channel`\_remaining |
+| replay_channel\_`Channel`\_id        |
+| replay_channel\_`Channel`\_in        |
+| replay_channel\_`Channel`\_out       |
+| replay_channel\_`Channel`\_timecode  |
+| replay_channel\_`Channel`\_speed     |
+| replay_channel\_`Channel`\_tag       |
 
 # Transition Variables
 

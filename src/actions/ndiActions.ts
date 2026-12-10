@@ -4,17 +4,26 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type NDIActionsSchema = {
-  ndiCommand: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  ndiSelectSource: CompanionActionSchema<{
-    input: string
-    value: string
-  }>
-  ndiRecording: CompanionActionSchema<{
-    input: string
-  }>
+  ndiCommand: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  ndiSelectSource: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  ndiRecording: CompanionActionSchema<
+    {
+      input: string
+    },
+    void
+  >
 }
 
 export const getNDIActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<NDIActionsSchema> => {

@@ -61,3 +61,27 @@ None
 
 
 
+<br>
+
+## Get Replay
+Returns replay data of the currently selected events on Channel A and B
+
+### Required Query Parameters
+None
+
+### Optional Query Parameters
+None
+
+
+<br>
+
+## Get Replay Events
+Returns replay event data
+
+### Required Query Parameters
+None
+
+### Optional Query Parameters
+|    Param    |  Default  | Description |
+| ----------- | --------- | ----------- |
+| flat  | false | When true returns an array of events rather than vMix's replay event structure |

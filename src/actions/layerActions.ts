@@ -5,66 +5,114 @@ import { type EmptyOptions, type MixOptionEntry, options, parseMix, valueMinMax 
 import type VMixInstance from '../index.js'
 
 export type LayerActionsSchema = {
-  multiViewOverlay: CompanionActionSchema<{
-    functionID: 'MultiViewOverlay' | 'MultiViewOverlayOff' | 'MultiViewOverlayOn'
-    input: string
-    value: string
-  }>
-  setMultiViewOverlay: CompanionActionSchema<{
-    input: string
-    layer: number
-    layerInput: string
-  }>
-  setMultiViewOverlayOnPreview: CompanionActionSchema<{
-    layer: number
-    layerInput: string
-    mix: MixOptionEntry
-  }>
-  setMultiViewOverlayOnProgram: CompanionActionSchema<{
-    layer: number
-    layerInput: string
-    mix: MixOptionEntry
-  }>
-  setMultiViewOverlayDestinationInput: CompanionActionSchema<{
-    destinationInput: string
-  }>
-  setMultiViewOverlayDestinationLayer: CompanionActionSchema<{
-    destinationLayer: string
-  }>
-  setMultiViewOverlaySourceInput: CompanionActionSchema<{
-    sourceIndex: string
-  }>
+  multiViewOverlay: CompanionActionSchema<
+    {
+      functionID: 'MultiViewOverlay' | 'MultiViewOverlayOff' | 'MultiViewOverlayOn'
+      input: string
+      value: string
+    },
+    void
+  >
+  setMultiViewOverlay: CompanionActionSchema<
+    {
+      input: string
+      layer: number
+      layerInput: string
+    },
+    void
+  >
+  setMultiViewOverlayOnPreview: CompanionActionSchema<
+    {
+      layer: number
+      layerInput: string
+      mix: MixOptionEntry
+    },
+    void
+  >
+  setMultiViewOverlayOnProgram: CompanionActionSchema<
+    {
+      layer: number
+      layerInput: string
+      mix: MixOptionEntry
+    },
+    void
+  >
+  setMultiViewOverlayDestinationInput: CompanionActionSchema<
+    {
+      destinationInput: string
+    },
+    void
+  >
+  setMultiViewOverlayDestinationLayer: CompanionActionSchema<
+    {
+      destinationLayer: string
+    },
+    void
+  >
+  setMultiViewOverlaySourceInput: CompanionActionSchema<
+    {
+      sourceIndex: string
+    },
+    void
+  >
   clearMultiViewOverlaySelection: EmptyOptions
-  setLayerPosition: CompanionActionSchema<{
-    input: string
-    layer: string
-    setting: 'Crop' | 'CropX1' | 'CropX2' | 'CropY1' | 'CropY2' | 'PanX' | 'PanY' | 'X' | 'Y' | 'Height' | 'Width' | 'Rectangle' | 'Zoom'
-    adjustment: 'Set' | 'Increase' | 'Decrease'
-    crop: string
-    crop2: string
-    pan: string
-    xy: string
-    heightWidth: string
-    rectangle: string
-    zoom: string
-  }>
-  moveLayer: CompanionActionSchema<{
-    input: string
-    from: number
-    to: number
-  }>
-  swapLayerAnimated: CompanionActionSchema<{
-    input: string
-    from: number
-    to: number
-    duration: number
-  }>
-  setLayerAnimated: CompanionActionSchema<{
-    input: string
-    layer: number
-    layerInput: string
-    duration: number
-  }>
+  setLayerDynamic: CompanionActionSchema<
+    {
+      input: string
+      value: string
+    },
+    void
+  >
+  setLayerPosition: CompanionActionSchema<
+    {
+      input: string
+      layer: string
+      setting: 'Crop' | 'CropX1' | 'CropX2' | 'CropY1' | 'CropY2' | 'PanX' | 'PanY' | 'X' | 'Y' | 'Height' | 'Width' | 'Rectangle' | 'Zoom'
+      adjustment: 'Set' | 'Increase' | 'Decrease'
+      crop: string
+      crop2: string
+      pan: string
+      xy: string
+      heightWidth: string
+      rectangle: string
+      zoom: string
+    },
+    void
+  >
+  moveLayer: CompanionActionSchema<
+    {
+      input: string
+      from: number
+      to: number
+    },
+    void
+  >
+  swapLayerAnimated: CompanionActionSchema<
+    {
+      input: string
+      from: number
+      to: number
+      duration: number
+    },
+    void
+  >
+  setLayerAnimated: CompanionActionSchema<
+    {
+      input: string
+      layer: number
+      layerInput: string
+      duration: number
+    },
+    void
+  >
+  setCustomTemplateAnimated: CompanionActionSchema<
+    {
+      input: string
+      index: number
+      duration: number
+    },
+    void
+  >
 }
 
 const log = createModuleLogger('Actions - Layer')
@@ -330,6 +378,22 @@ export const getLayerActions = (instance: VMixInstance, sendBasicCommand: SendBa
         instance.checkFeedbacks('selectedDestinationInput', 'selectedDestinationLayer', 'routableMultiviewLayer')
         instance.variables?.updateVariables()
       },
+    },
+
+    setLayerDynamic: {
+      name: 'Layer - Set Layer Dynamic',
+      description: 'Change Input Layer number in DynamicValue1 (1-10) to Input',
+      options: [
+        options.input,
+        {
+          type: 'textinput',
+          label: 'Input to use on Layer',
+          id: 'value',
+          default: '',
+          useVariables: true,
+        },
+      ],
+      callback: sendBasicCommand,
     },
 
     setLayerPosition: {
@@ -623,6 +687,41 @@ export const getLayerActions = (instance: VMixInstance, sendBasicCommand: SendBa
         return instance.tcp.sendCommand(`FUNCTION SwapLayerAnimated Input=${input.key}&Value=${action.options.from},${action.options.to},${action.options.duration}`)
       },
     },
+
+    setCustomTemplateAnimated: {
+      name: 'Layer - Set Custom Template',
+      description: 'Apply Custom Template to all Input Layers and Animate',
+      options: [
+        options.input,
+        {
+          type: 'number',
+          label: 'Custom Template Index',
+          description: `Staring from 0`,
+          id: 'index',
+          default: 0,
+          min: 0,
+          max: Number.MAX_SAFE_INTEGER,
+          step: 1,
+        },
+        {
+          type: 'number',
+          label: 'Duration',
+          description: `Milliseconds`,
+          id: 'duration',
+          default: 1000,
+          min: 1,
+          max: 60000,
+          step: 1,
+        },
+      ],
+      callback: async (action) => {
+        const input = await instance.data.getInput(action.options.input)
+
+        if (input === null) return
+
+        return instance.tcp.sendCommand(`FUNCTION SetCustomTemplateAnimated Input=${input.key}&Value=${action.options.index},${action.options.duration}`)
+      },
+    },
   }
 }
 
@@ -636,9 +735,11 @@ export const vMixLayerFunctions: ActionFunctionsList<LayerActionsSchema> = {
   setMultiViewOverlayDestinationLayer: [],
   setMultiViewOverlaySourceInput: [],
   clearMultiViewOverlaySelection: [],
+  setLayerDynamic: ['SetLayerDynamic'],
   setLayerPosition: [],
   moveLayer: ['MoveLayer', 'MoveMultiViewOverlay'],
   swapLayerAnimated: ['SwapLayerAnimated'],
+  setCustomTemplateAnimated: ['SetCustomTemplateAnimated'],
 }
 
 const layerPositions = ['Crop', 'CropX1', 'CropX2', 'CropY1', 'CropY2', 'PanX', 'PanY', 'X', 'Y', 'Height', 'Width', 'Rectangle', 'Zoom']

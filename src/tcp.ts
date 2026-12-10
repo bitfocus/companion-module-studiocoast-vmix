@@ -1,9 +1,9 @@
 import { InstanceStatus, TCPHelper as tcp, createModuleLogger } from '@companion-module/base'
 import type VMixInstance from './index.js'
 
-interface MessageBuffer {
-  dataLength: number
-  message: Buffer
+interface XMLMessageBuffer {
+  data: Buffer
+  dataLength: number | null
 }
 
 interface TCPSockets {
@@ -16,12 +16,15 @@ const log = createModuleLogger('TCP')
 
 export class TCP {
   private readonly instance: VMixInstance
-  private messageBuffer: MessageBuffer = {
-    dataLength: 0,
-    message: Buffer.from(''),
+
+  private messageBuffer: XMLMessageBuffer = {
+    data: Buffer.alloc(0),
+    dataLength: null,
   }
+
   private pingInterval: ReturnType<typeof setInterval> | null = null
   private pollAPI: ReturnType<typeof setInterval> | null = null
+  private pollReplayAPI: ReturnType<typeof setInterval> | null = null
   private pollInterval = 250
   private sizeWarning = false
   private sockets: TCPSockets = {
@@ -222,58 +225,64 @@ export class TCP {
     })
 
     this.sockets.xml?.on('data', (data: Buffer) => {
-      const splitData = data.toString().split(/\r?\n/)
-
       // Ignore version message on connection establishment
       if (data.toString().startsWith('VERSION')) {
         return
       }
 
-      if (data.toString().startsWith('XML')) {
-        this.messageBuffer.dataLength = parseInt(splitData[0].split(' ')[1], 10)
-        this.messageBuffer.message = data
+      this.messageBuffer.data = Buffer.concat([this.messageBuffer.data, data])
 
-        // If XML data is larger than 2 full TCP messages (8KB per message) send a warning
-        if (!this.sizeWarning && this.messageBuffer.dataLength > 131072) {
-          this.sizeWarning = true
-          log.warn('Large vMix XML data size!')
-        }
-      } else {
-        this.messageBuffer.message = Buffer.concat([this.messageBuffer.message, data])
-      }
+      while (this.messageBuffer.data.length > 0) {
+        if (this.messageBuffer.dataLength === null) {
+          const headerEnd = this.messageBuffer.data.indexOf('\n')
 
-      if (this.messageBuffer.message.length >= this.messageBuffer.dataLength) {
-        // Strip message prefix and any trailing new lines/whitespace
-        const prefixLength = this.messageBuffer.message.length - this.messageBuffer.dataLength
-        const message = this.messageBuffer.message.slice(prefixLength).toString().trim()
+          if (headerEnd === -1) return
 
-        let encodingHeader = false
-        if (message.startsWith('<?xml')) encodingHeader = true
+          const header = this.messageBuffer.data.subarray(0, headerEnd).toString().trim()
 
-        if ((message.startsWith('<vmix>') || encodingHeader) && message.endsWith('</vmix>')) {
-          this.instance.apiProcessing.response = new Date().getTime()
-          this.instance.data.update(message)
-        } else {
-          if (this.messageBuffer.message.toString().includes('<vmix>') && this.messageBuffer.message.toString().includes('</vmix>')) {
-            const dataStart = this.messageBuffer.message.toString().indexOf('<vmix>')
-            const dataStop = this.messageBuffer.message.toString().indexOf('</vmix>')
+          const match = header.match(/^(XML|REPLAYEVENTSXML)\s+(\d+)$/)
 
-            if (dataStart !== -1 && dataStop !== -1) {
-              const data = this.messageBuffer.message.toString().slice(dataStart, dataStop + 7)
-
-              const controlMessage = message.startsWith('<?')
-              if (!controlMessage) {
-                const messageLength = this.messageBuffer.message.length
-                const dataLength = this.messageBuffer.dataLength
-                log.debug(`Message prefix issue - Message length: ${messageLength}, Buffer length: ${dataLength}, Full Message: ${this.messageBuffer.message.toString()}`)
-              }
-
-              this.instance.apiProcessing.response = new Date().getTime()
-              this.instance.data.update(data)
-            }
-          } else {
-            log.debug(`Unknown TCP message: ${message}`)
+          if (!match) {
+            log.debug(`Unknown TCP message header: ${header}`)
+            this.messageBuffer.data = this.messageBuffer.data.subarray(headerEnd + 1)
+            continue
           }
+
+          this.messageBuffer.dataLength = parseInt(match[2], 10)
+
+          this.messageBuffer.data = this.messageBuffer.data.subarray(headerEnd + 1)
+
+          if (!this.sizeWarning && this.messageBuffer.dataLength > 131072) {
+            this.sizeWarning = true
+            log.warn('Large vMix XML data size!')
+          }
+        }
+
+        // Wait until the complete message has arrived
+        if (this.messageBuffer.data.length < this.messageBuffer.dataLength) {
+          return
+        }
+
+        // Extract the complete XML message
+        const message = this.messageBuffer.data.subarray(0, this.messageBuffer.dataLength).toString().trim()
+
+        // Remove processed message from buffer
+        this.messageBuffer.data = this.messageBuffer.data.subarray(this.messageBuffer.dataLength)
+
+        this.messageBuffer.dataLength = null
+
+        // Handle message types
+        if (message.startsWith('<vmix>') || message.startsWith('<?xml')) {
+          if (message.endsWith('</vmix>')) {
+            this.instance.apiProcessing.response = Date.now()
+            this.instance.data.update(message)
+          }
+        } else if (message.startsWith('<events>')) {
+          if (message.endsWith('</events>')) {
+            this.instance.data.updateReplayEvents(message)
+          }
+        } else {
+          log.debug(`Unknown TCP message: ${message}`)
         }
       }
     })
@@ -309,10 +318,26 @@ export class TCP {
 
     pollAPI()
 
+    const pollReplayAPI = () => {
+      const replayActive = this.instance.data.inputs.find((input) => input.type === 'Replay')
+
+      if (replayActive) {
+        this.sockets.xml?.sendAsync('REPLAYEVENTSXML\r\n').catch((err) => {
+          log.debug(err.message)
+        })
+      }
+    }
+
     // Check if API Polling is disabled
     if (this.instance.config.apiPollInterval != 0) {
       const pollingInterval = this.instance.config.apiPollInterval < 100 ? 100 : this.instance.config.apiPollInterval
       this.pollAPI = setInterval(pollAPI, pollingInterval)
+    }
+
+    if (this.instance.config.replayPollInterval) {
+      const replayPollInterval = this.instance.config.replayPollInterval < 100 ? 100 : this.instance.config.replayPollInterval
+
+      this.pollReplayAPI = setInterval(pollReplayAPI, replayPollInterval)
     }
   }
 
@@ -347,6 +372,10 @@ export class TCP {
     if (hostCheck || force) {
       if (this.pollAPI !== null) {
         clearInterval(this.pollAPI)
+      }
+
+      if (this.pollReplayAPI !== null) {
+        clearInterval(this.pollReplayAPI)
       }
 
       if (this.pingInterval !== null) {

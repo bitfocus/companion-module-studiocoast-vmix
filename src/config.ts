@@ -7,6 +7,7 @@ export interface Config {
   tcpPort: number
   connectionErrorLog: boolean
   apiPollInterval: number
+  replayPollInterval: number
   volumeLinear: boolean
   variablesShowInputs: boolean
   variablesShowInputsLowercase: boolean
@@ -104,6 +105,16 @@ export const getConfigFields = (): SomeCompanionConfigField[] => {
       description: 'default: 250, min: 100, 0 for disabled',
       width: 12,
       default: 250,
+      min: 0,
+      max: 60000,
+    },
+    {
+      type: 'number',
+      id: 'replayPollInterval',
+      label: 'Replay Events Polling interval (ms)',
+      description: 'Polling of the ReplayEventsAPI to list events, enabled cameras, and tags. Default: 1000, min: 100, 0 for disabled',
+      width: 12,
+      default: 1000,
       min: 0,
       max: 60000,
     },
@@ -339,6 +350,14 @@ export const getConfigFields = (): SomeCompanionConfigField[] => {
       default: true,
       isVisibleExpression: `$(options:debugSettings)`,
     },
+    {
+      type: 'checkbox',
+      id: 'debugVariableDiffCheck',
+      width: 12,
+      label: 'Evaluate differences between past and current variables',
+      default: false,
+      isVisibleExpression: `$(options:debugSettings)`,
+    },
   ]
 }
 
@@ -349,6 +368,7 @@ export const defaultConfig = (): Config => {
     tcpPort: 8099,
     connectionErrorLog: true,
     apiPollInterval: 250,
+    replayPollInterval: 1000,
     volumeLinear: false,
     variablesShowInputs: true,
     variablesShowInputsLowercase: true,
@@ -374,6 +394,7 @@ export const defaultConfig = (): Config => {
     debugSettings: false,
     debugVariableDefinitionDelay: 2000,
     debugVersionUpdateNotifications: true,
+    debugVariableDiffCheck: false,
 
     audioPresets: {},
   }

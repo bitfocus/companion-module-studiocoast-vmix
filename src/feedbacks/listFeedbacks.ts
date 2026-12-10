@@ -23,6 +23,7 @@ export const getListFeedbacks = (instance: VMixInstance): CompanionFeedbackDefin
       type: 'advanced',
       name: 'List - Selected Index (Advanced)',
       description: 'If the specified slide/index is selected, change colors of the bank',
+      affectedProperties: ['color', 'bgcolor'],
       options: [
         options.input,
         options.selectedIndex,

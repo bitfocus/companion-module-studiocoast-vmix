@@ -4,20 +4,29 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type VideoCallActionsSchema = {
-  videoCallAudioSource: CompanionActionSchema<{
-    input: string
-    value: 'Master' | 'Headphones' | 'BusA' | 'BusB' | 'BusC' | 'BusD' | 'BusE' | 'BusF' | 'BusG'
-  }>
-  videoCallVideoSource: CompanionActionSchema<{
-    input: string
-    value: 'Output1' | 'Output2' | 'Output3' | 'Output4' | 'None'
-  }>
-  videoCallConnect: CompanionActionSchema<{
-    functionID: 'VideoCallConnect' | 'VideoCallReconnect'
-    input: string
-    name: string
-    password: string
-  }>
+  videoCallAudioSource: CompanionActionSchema<
+    {
+      input: string
+      value: 'Master' | 'Headphones' | 'BusA' | 'BusB' | 'BusC' | 'BusD' | 'BusE' | 'BusF' | 'BusG'
+    },
+    void
+  >
+  videoCallVideoSource: CompanionActionSchema<
+    {
+      input: string
+      value: 'Output1' | 'Output2' | 'Output3' | 'Output4' | 'None'
+    },
+    void
+  >
+  videoCallConnect: CompanionActionSchema<
+    {
+      functionID: 'VideoCallConnect' | 'VideoCallReconnect'
+      input: string
+      name: string
+      password: string
+    },
+    void
+  >
 }
 
 export const getVideoCallActions = (instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<VideoCallActionsSchema> => {

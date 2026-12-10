@@ -4,32 +4,41 @@ import { options } from '../utils.js'
 import type VMixInstance from '../index.js'
 
 export type PTZActionsSchema = {
-  ptzMove: CompanionActionSchema<{
-    input: string
-    functionID:
-      | 'PTZHome'
-      | 'PTZMoveStop'
-      | 'PTZMoveUp'
-      | 'PTZMoveUpLeft'
-      | 'PTZMoveUpRight'
-      | 'PTZMoveLeft'
-      | 'PTZMoveRight'
-      | 'PTZMoveDown'
-      | 'PTZMoveDownLeft'
-      | 'PTZMoveDownRight'
-      | 'PTZMoveToVirtualInputPosition'
-      | 'PTZMoveToVirtualInputPositionByIndex'
-    value: string
-  }>
-  ptzFocusZoom: CompanionActionSchema<{
-    input: string
-    functionID: 'PTZFocusAuto' | 'PTZFocusFar' | 'PTZFocusManual' | 'PTZFocusNear' | 'PTZFocusStop' | 'PTZZoomIn' | 'PTZZoomOut' | 'PTZZoomStop'
-    value: string
-  }>
-  ptzVirtualInput: CompanionActionSchema<{
-    input: string
-    functionID: 'PTZCreateVirtualInput' | 'PTZUpdateVirtualInput'
-  }>
+  ptzMove: CompanionActionSchema<
+    {
+      input: string
+      functionID:
+        | 'PTZHome'
+        | 'PTZMoveStop'
+        | 'PTZMoveUp'
+        | 'PTZMoveUpLeft'
+        | 'PTZMoveUpRight'
+        | 'PTZMoveLeft'
+        | 'PTZMoveRight'
+        | 'PTZMoveDown'
+        | 'PTZMoveDownLeft'
+        | 'PTZMoveDownRight'
+        | 'PTZMoveToVirtualInputPosition'
+        | 'PTZMoveToVirtualInputPositionByIndex'
+      value: string
+    },
+    void
+  >
+  ptzFocusZoom: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'PTZFocusAuto' | 'PTZFocusFar' | 'PTZFocusManual' | 'PTZFocusNear' | 'PTZFocusStop' | 'PTZZoomIn' | 'PTZZoomOut' | 'PTZZoomStop'
+      value: string
+    },
+    void
+  >
+  ptzVirtualInput: CompanionActionSchema<
+    {
+      input: string
+      functionID: 'PTZCreateVirtualInput' | 'PTZUpdateVirtualInput'
+    },
+    void
+  >
 }
 
 export const getPTZActions = (_instance: VMixInstance, sendBasicCommand: SendBasicCommand): CompanionActionDefinitions<PTZActionsSchema> => {
