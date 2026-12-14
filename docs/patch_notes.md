@@ -1,5 +1,8 @@
 # Patch Notes
 
+**v5.1.1**
+- Fixed an issue with the `Tally - Preview state` and `Tally - Program state` feedbacks missing default style overrides for text colour and background colour
+
 **v5.1.0**
 - Update for vMix 30
 - Actions
