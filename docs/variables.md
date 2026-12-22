@@ -9,6 +9,7 @@
 | bus\_`BusID`\_volume                       |
 | bus\_`BusID`\_volume_db                    |
 | bus\_`BusID`\_volume_linear                |
+| bus\_`BusID`\_gain                         |
 | bus\_`BusID`\_meter`AudioChannel`          |
 | bus\_`BusID`\_meter`AudioChannel`\_avg_1s  |
 | bus\_`BusID`\_meter`AudioChannel`\_avg_3s  |
@@ -188,6 +189,7 @@ Note: Input Names in variable IDs support `a to z`, `0 to 9`, `-`, `_`, and `.`.
 | input\_`InputID`\_volume                         |
 | input\_`InputID`\_volume_db                      |
 | input\_`InputID`\_volume_linear                  |
+| input\_`InputID`\_gain                           |
 | input\_`InputID`\_framedelay                     |
 | input\_`InputID`\_volume\_`AudioChannel`         |
 | input\_`InputID`\_volume\_`AudioChannel`\_db     |

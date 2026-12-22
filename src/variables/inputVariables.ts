@@ -60,6 +60,7 @@ export type InputVariablesSchema = Partial<{
   [key: `input_${string}_volume`]: string
   [key: `input_${string}_volume_db`]: string
   [key: `input_${string}_volume_linear`]: number | string
+  [key: `input_${string}_gain`]: number
   [key: `input_${string}_framedelay`]: number
   [key: `input_${string}_volume_${'f1' | 'f2'}`]: string
   [key: `input_${string}_volume_${'f1' | 'f2'}_db`]: string
@@ -258,6 +259,7 @@ export const inputDefinitions = (instance: VMixInstance): CompanionVariableDefin
         inputSet.set(`input_${type}_volume`, { name: `Input ${title} Volume` })
         inputSet.set(`input_${type}_volume_db`, { name: `Input ${title} Volume dB` })
         inputSet.set(`input_${type}_volume_linear`, { name: `Input ${title} Volume Linear` })
+        if (input.gain !== undefined) inputSet.set(`input_${type}_gain`, { name: `Input ${title} Gain dB` })
 
         if (input.volumeF1 !== undefined) {
           inputSet.set(`input_${type}_volume_f1`, { name: `Input ${title} Volume F1` })
@@ -555,6 +557,7 @@ export const inputValues = async (instance: VMixInstance): Promise<InputVariable
         variables[`input_${type}_volume`] = volume
         variables[`input_${type}_volume_db`] = volumedB
         variables[`input_${type}_volume_linear`] = volumeLinear
+        variables[`input_${type}_gain`] = input.gain
 
         if (input.volumeF1 !== undefined) {
           variables[`input_${type}_volume_f1`] = (input.volumeF1 * 100).toFixed(2)

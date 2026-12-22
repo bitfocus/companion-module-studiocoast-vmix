@@ -814,6 +814,10 @@ export class VMixData {
             bus.headphonesVolume = parseFloat(bus.headphonesVolume)
           }
 
+          if (bus.gainDb !== undefined) {
+            bus.gain = parseFloat(bus.gainDb)
+          }
+
           busData.push(bus)
 
           const audioLevel = this.audioLevels.find((level) => level.key === key)

@@ -9,6 +9,7 @@ export type AudioVariablesSchema = {
   [key: `bus_${string}_volume`]: string
   [key: `bus_${string}_volume_db`]: string
   [key: `bus_${string}_volume_linear`]: string | number
+  [key: `bus_${string}_gain`]: number
   [key: `bus_${string}_meterf${number}`]: string
   [key: `bus_${string}_meterf${number}_avg_1s`]: string
   [key: `bus_${string}_meterf${number}_avg_3s`]: string
@@ -18,7 +19,6 @@ export type AudioVariablesSchema = {
   [key: `bus_${string}_mute`]: string
   [key: `bus_${string}_solo`]: string
   [key: `bus_${string}_sendtomaster`]: string
-  [key: `bus_${string}_gain`]: number
 }
 
 export const audioDefinitions = (instance: VMixInstance): CompanionVariableDefinitions<AudioVariablesSchema> => {
@@ -34,6 +34,7 @@ export const audioDefinitions = (instance: VMixInstance): CompanionVariableDefin
       definitions[`bus_${bus.toLowerCase()}_volume`] = { name: `Bus ${bus} Volume` }
       definitions[`bus_${bus.toLowerCase()}_volume_db`] = { name: `Bus ${bus} dB` }
       definitions[`bus_${bus.toLowerCase()}_volume_linear`] = { name: `Bus ${bus} Volume Linear` }
+      definitions[`bus_${bus.toLowerCase()}_gain`] = { name: `Bus ${bus} Gain dB` }
 
       if (bus !== 'Headphones') {
         for (let i = 1; i < 3; i++) {
@@ -55,8 +56,6 @@ export const audioDefinitions = (instance: VMixInstance): CompanionVariableDefin
           definitions[`bus_${bus.toLowerCase()}_sendtomaster`] = { name: `Bus ${bus} Send to Master` }
         }
       }
-
-      definitions[`bus_${bus.toLowerCase()}_gain`] = { name: `Bus ${bus} Gain dB` }
     })
   }
 
@@ -102,6 +101,7 @@ export const audioValues = async (instance: VMixInstance): Promise<AudioVariable
       variables[`bus_${id.toLowerCase()}_volume`] = isNaN(parsedVolume) ? '' : parsedVolume.toFixed(2)
       variables[`bus_${id.toLowerCase()}_volume_db`] = volumedB
       variables[`bus_${id.toLowerCase()}_volume_linear`] = volumeLinear
+      variables[`bus_${id.toLowerCase()}_gain`] = audioBus?.gain || 0
 
       if (id !== 'Headphones') {
         const audioLevelID = id === 'Master' ? 'master' : `bus${id}`
@@ -129,8 +129,6 @@ export const audioValues = async (instance: VMixInstance): Promise<AudioVariable
         variables[`bus_${id.toLowerCase()}_solo`] = audioBus?.solo ? 'true' : 'false'
         variables[`bus_${id.toLowerCase()}_sendtomaster`] = audioBus?.sendToMaster ? 'true' : 'false'
       }
-
-      variables[`bus_${id.toLowerCase()}_gain`] = audioBus?.gain || 0
     })
   }
 
