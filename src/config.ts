@@ -33,6 +33,7 @@ export interface Config {
   debugSettings: boolean
   debugVariableDefinitionDelay: number
   debugVersionUpdateNotifications: boolean
+  debugVariableDiffCheck: boolean
 
   audioPresets: Record<string, AudioPreset>
 

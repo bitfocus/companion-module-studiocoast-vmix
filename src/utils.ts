@@ -1,7 +1,7 @@
 import type { CompanionInputFieldColor, CompanionInputFieldDropdown, CompanionInputFieldTextInput } from '@companion-module/base'
 import type { ActionsSchema } from './actions/actions.js'
 import type { FeedbacksSchema } from './feedbacks/feedback.js'
-import type { VariablesSchema } from './variables/variables.js'
+import type { InstanceVariableValue, VariablesSchema } from './variables/variables.js'
 import type { Config } from './config.js'
 import type { Input } from './data.js'
 
@@ -378,4 +378,37 @@ export const valueMinMax = (value: number, min: number, max: number): number => 
 export const parseMix = (value: string | number): number | null => {
   const mix = typeof value === 'string' ? parseInt(value) : value
   return isNaN(mix) ? null : mix - 1
+}
+
+/**
+ * @param current Variables sent on the previous update
+ * @param next Complete set of variables for this update
+ * @param diffCheck Only include variables whose value has changed
+ * @returns Variables to send to Companion, variables that no longer exist are set to undefined so that Companion removes them
+ */
+export const getVariableChanges = (current: InstanceVariableValue, next: InstanceVariableValue, diffCheck: boolean): InstanceVariableValue => {
+  let changes = next
+  let copied = false
+
+  if (diffCheck) {
+    changes = {}
+    copied = true
+
+    for (const name in next) {
+      if (next[name] !== current[name]) changes[name] = next[name]
+    }
+  }
+
+  for (const name in current) {
+    if (!(name in next)) {
+      if (!copied) {
+        changes = { ...next }
+        copied = true
+      }
+
+      changes[name] = undefined
+    }
+  }
+
+  return changes
 }

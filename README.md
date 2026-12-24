@@ -22,6 +22,10 @@ If you'd like to support my work, you can sponsor me on [GitHub](https://github.
 
 # Recent Patches
 
+**v5.1.3**
+- Fixed variables for inputs that no longer exist, such as after opening a preset with fewer inputs, keeping their last value instead of being removed
+- Improved the performance of the `Evaluate differences between past and current variables` debug option with large numbers of variables
+
 **v5.1.2**
 - Fixed any issue with Bus and Input gain variables
 

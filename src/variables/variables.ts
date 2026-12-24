@@ -10,6 +10,7 @@ import { type OutputVariablesSchema, outputDefinitions, outputValues } from './o
 import { type OverlayVariablesSchema, overlayDefinitions, overlayValues } from './overlayVariables.js'
 import { type ReplayVariablesSchema, replayDefinitions, replayValues } from './replayVariables.js'
 import { type TransitionVariablesSchema, transitionDefinitions, transitionValues } from './transitionVariables.js'
+import { getVariableChanges } from '../utils.js'
 
 export interface InstanceVariableValue {
   [key: string]: string | number | JsonValue | undefined | null
@@ -44,23 +45,7 @@ export class Variables {
    * @description Updates or removes variable for current instance
    */
   public readonly set = (variables: Partial<VariablesSchema>): void => {
-    const oldNames = Object.keys(this.currentVariables)
-    const newNames = Object.keys(variables)
-    let changes: InstanceVariableValue = {}
-
-    if (this.instance.config.debugVariableDiffCheck) {
-      oldNames.forEach((key) => {
-        const variableName = key as keyof VariablesSchema
-        if (!newNames.includes(variableName)) changes[variableName] = undefined
-      })
-
-      newNames.forEach((key) => {
-        const variableName = key as keyof VariablesSchema
-        if (variables[variableName] !== this.currentVariables[variableName]) changes[variableName] = variables[variableName]
-      })
-    } else {
-      changes = variables
-    }
+    const changes = getVariableChanges(this.currentVariables, variables, this.instance.config.debugVariableDiffCheck)
 
     this.currentVariables = variables
     this.instance.setVariableValues(changes as Partial<VariablesSchema>)
